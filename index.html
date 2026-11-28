@@ -123,8 +123,21 @@ body[data-marks="off"] .essay .src{background:none;box-shadow:none}
 .ctl button{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border:1px solid var(--rule);background:var(--panel);color:var(--dim);border-radius:2px;cursor:pointer}
 .ctl button:hover{color:var(--fg);border-color:var(--seal)}
 .ctl button[aria-pressed="true"]{color:var(--bg);background:var(--seal);border-color:var(--seal)}
-.begin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--scrim);z-index:5;pointer-events:auto;padding:20px;text-align:center}
-.begin p{font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;color:var(--dim);max-width:34ch;text-transform:uppercase;line-height:1.7}
+.gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+  padding:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));
+  background:var(--scrim);-webkit-backdrop-filter:blur(18px) saturate(.85);backdrop-filter:blur(18px) saturate(.85)}
+.gatebox{max-width:42ch;text-align:center;background:var(--panel2);border:1px solid var(--rule);
+  border-top:2px solid var(--seal);border-radius:2px;padding:32px 28px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.gateacro{display:block;letter-spacing:.42em;color:var(--seal);margin-bottom:16px}
+.gatebox h2{font-size:clamp(1.12rem,3.4vw,1.46rem);margin-bottom:14px}
+.gatetext{color:var(--dim);font-size:.95rem;line-height:1.55;margin-bottom:24px}
+.gatebtn{font-size:.72rem;padding:14px 24px}
+.gatehint{font-family:var(--mono);font-size:.59rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:14px}
+.gatequiet{display:block;margin:14px auto 0;background:none;border:0;cursor:pointer;font-family:var(--mono);
+  font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.gatequiet:hover{color:var(--fg)}
+.gatequiet:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+:root[data-gate="1"] body{overflow:hidden}
 .acts{position:relative;margin-top:calc(-1 * (100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));z-index:2;pointer-events:none}
 .act{min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;padding-bottom:9svh}
 .plate{pointer-events:auto;background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--rule);padding:18px 20px;max-width:46ch;margin-left:max(16px,env(safe-area-inset-left,0px));margin-right:max(16px,env(safe-area-inset-right,0px));backdrop-filter:blur(10px);border-radius:2px;opacity:.18}
@@ -161,6 +174,17 @@ body[data-marks="off"] .essay .src{background:none;box-shadow:none}
 
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="gatebox">
+    <p class="eyebrow gateacro">A &middot; C &middot; I &middot; D</p>
+    <h2 id="gateTitle">Advanced Capitalistic Imperial Democracy</h2>
+    <p class="gatetext">Sound, music and a narrator are part of this. Browsers only start audio when you ask them to.</p>
+    <button type="button" class="btn gatebtn" id="gateBtn">Click to start</button>
+    <p class="gatehint" id="gateHint">or press space</p>
+    <button type="button" class="gatequiet" id="gateQuiet">Continue without sound</button>
+  </div>
+</div>
+
 <header class="hdr">
   <div class="wrap">
     <div class="mark"><i>A.C.ID</i> <span>Advanced Capitalistic Imperial Democracy</span></div>
@@ -271,10 +295,6 @@ body[data-marks="off"] .essay .src{background:none;box-shadow:none}
           <button type="button" id="replay">Replay</button>
           <button type="button" id="insp" aria-pressed="false">Inspect</button>
         </div>
-      </div>
-      <div class="begin" id="begin">
-        <button type="button" class="btn" id="beginBtn">Begin</button>
-        <p>Sound and narration are on. Press begin &mdash; browsers only start audio on a tap.</p>
       </div>
     </div>
     <div class="acts" id="acts">
@@ -1095,7 +1115,6 @@ function setAct(i,opts){
   cam.kT=ST.insp?ACTS[i].iK:1; cam.cxT=ACTS[i].cx||0.5; cam.pyT=0;
   if(i!==0&&cam.dolly>0){ cam.k*=Math.pow(ACTS[0].iK,cam.dolly*cam.dolly*(3-2*cam.dolly)); cam.dolly=0; }
   if(i===0&&(opts&&opts.dolly)) cam.dolly=1;
-  if(i>0) document.getElementById("begin").hidden=true;
   setTimeout(measurePlate,500);
   for(var j=0;j<acts.length;j++) acts[j].setAttribute("data-live",j===i?"1":"0");
   for(var d=0;d<rail.children.length;d++) rail.children[d].setAttribute("aria-current",d===i?"true":"false");
@@ -1118,10 +1137,7 @@ new IntersectionObserver(function(e){
   var was=stageOn; stageOn=en.isIntersecting&&en.intersectionRatio>0.4;
   syncAudio();
   if(stageOn){ try{ history.replaceState(null,"","#"+ACTS[ST.act].id); }catch(e2){} }
-  if(stageOn&&unlocked){
-    document.getElementById("begin").hidden=true;
-    if(!ST.started){ ST.started=true; if(!REDUCED&&ST.act===0) cam.dolly=1; }
-  }
+  if(stageOn&&unlocked&&!ST.started){ ST.started=true; if(!REDUCED&&ST.act===0) cam.dolly=1; }
   if(stageOn&&!was&&armed&&ST.voice) speakSoon(ST.act,500);
   updateChip();
   if(!stageOn&&was) hush();
@@ -1188,7 +1204,6 @@ document.getElementById("prev").onclick=function(){ goAct(ST.act-1); };
 document.getElementById("next").onclick=function(){ goAct(ST.act+1); };
 document.getElementById("replay").onclick=function(){ replay(); };
 document.getElementById("go").onclick=function(){ start(); goAct(0); };
-document.getElementById("beginBtn").onclick=function(){ start(); };
 document.getElementById("marks").onclick=function(){
   var on=document.body.getAttribute("data-marks")!=="off";
   document.body.setAttribute("data-marks",on?"off":"on");
@@ -1208,7 +1223,7 @@ function arm(){
   audioInit();
   try{ if(AC&&AC.state!=="running") AC.resume(); }catch(e){}
   if(first){
-    try{ document.getElementById("begin").hidden=true; }catch(e){}
+    hideGate();
     if(ST.voice&&"speechSynthesis" in window){
       try{ var w=new SpeechSynthesisUtterance(" "); w.volume=0; speechSynthesis.speak(w); }catch(e){}
     }
@@ -1225,8 +1240,40 @@ window.addEventListener("wheel",softUnlock,{passive:true});
 window.addEventListener("touchmove",softUnlock,{passive:true});
 if(chipEl) chipEl.onclick=function(){ arm(); };
 window.ACID={ audio:function(){ return AC?AC.state:"no-context"; }, armed:function(){ return armed; } };
+
+var gate=document.getElementById("gate"), gateBtn=document.getElementById("gateBtn"), gateQuiet=document.getElementById("gateQuiet");
+function hideGate(){
+  if(!gate||gate.hidden) return;
+  gate.hidden=true;
+  try{ document.documentElement.removeAttribute("data-gate"); }catch(e){}
+}
+function closeGate(){ if(gate&&!gate.hidden){ hideGate(); arm(); } }
+function initGate(){
+  if(!gate) return;
+  var coarse=false;
+  try{ coarse=window.matchMedia("(hover: none) and (pointer: coarse)").matches; }catch(e){}
+  var hint=document.getElementById("gateHint");
+  if(gateBtn) gateBtn.textContent=coarse?"Tap to start":"Click to start";
+  if(hint) hint.hidden=coarse;
+  gate.addEventListener("click",function(e){ if(e.target===gateQuiet) return; closeGate(); });
+  if(gateQuiet) gateQuiet.addEventListener("click",function(e){
+    e.stopPropagation();
+    ST.sound=false; ST.voice=false;
+    sndB.setAttribute("aria-pressed","false"); voxB.setAttribute("aria-pressed","false");
+    hush(); save(); hideGate(); updateChip();
+  });
+  document.addEventListener("keydown",function(e){
+    if(gate.hidden||e.key==="Tab"||e.metaKey||e.ctrlKey||e.altKey) return;
+    e.preventDefault(); closeGate();
+  },true);
+  if(ST.sound||ST.voice){
+    gate.hidden=false;
+    try{ document.documentElement.setAttribute("data-gate","1"); }catch(e){}
+    setTimeout(function(){ try{ gateBtn.focus(); }catch(e){} },40);
+  }
+}
 function start(){
-  document.getElementById("begin").hidden=true;
+  closeGate();
   arm();
   if(!ST.started){ ST.started=true; if(!REDUCED) cam.dolly=1; }
   if(ST.voice&&stageOn&&armed) speakSoon(ST.act,220);
@@ -1255,7 +1302,7 @@ applyVersion(ST.ver,false);
 sndB.setAttribute("aria-pressed",ST.sound?"true":"false");
 voxB.setAttribute("aria-pressed",ST.voice?"true":"false");
 document.body.setAttribute("data-marks","on");
-readColors(); resize(); hresize(); measurePlate();
+readColors(); resize(); hresize(); measurePlate(); initGate();
 try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ resize(); measurePlate(); }); }catch(e){}
 (function(){ var r0=rectOf(), a0=ACTS[ST.act];
   vis.cols=a0.L.cols; vis.ph=phOf(a0,r0,1); vis.phF=vis.ph/r0.h;
