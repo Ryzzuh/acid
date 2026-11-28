@@ -115,6 +115,10 @@ body[data-marks="off"] .essay .src{background:none;box-shadow:none}
 .dot i{display:block;width:15px;height:2px;background:var(--rule);transition:all .25s}
 .dot[aria-current="true"] i{width:26px;height:3px;background:var(--seal)}
 .dot:hover i{background:var(--fg)}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:14px;z-index:6;pointer-events:auto;cursor:pointer;
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:9px 14px;border:1px solid var(--seal);background:var(--panel2);color:var(--fg);border-radius:2px}
+.chip:hover{background:var(--seal);color:var(--bg)}
 .ctl{position:absolute;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:7px;pointer-events:auto;z-index:4;flex-wrap:wrap}
 .ctl button{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border:1px solid var(--rule);background:var(--panel);color:var(--dim);border-radius:2px;cursor:pointer}
 .ctl button:hover{color:var(--fg);border-color:var(--seal)}
@@ -260,6 +264,7 @@ body[data-marks="off"] .essay .src{background:none;box-shadow:none}
       <canvas id="cv"></canvas>
       <div class="hud">
         <div class="rail" id="rail"></div>
+        <button type="button" class="chip" id="chip" hidden>&#9834;&nbsp; Tap for sound</button>
         <div class="ctl">
           <button type="button" id="prev" title="Previous act">&uarr; Prev</button>
           <button type="button" id="next" title="Next act">&darr; Next</button>
@@ -269,7 +274,7 @@ body[data-marks="off"] .essay .src{background:none;box-shadow:none}
       </div>
       <div class="begin" id="begin">
         <button type="button" class="btn" id="beginBtn">Begin</button>
-        <p>Sound and narration are on. Press begin, or just keep scrolling.</p>
+        <p>Sound and narration are on. Press begin &mdash; browsers only start audio on a tap.</p>
       </div>
     </div>
     <div class="acts" id="acts">
@@ -608,7 +613,7 @@ function sentences(t){
 }
 function speakSoon(i,ms){
   clearTimeout(spkT);
-  spkT=setTimeout(function(){ if(ST.act===i&&stageOn&&ST.voice&&unlocked) speakAct(i); },ms||280);
+  spkT=setTimeout(function(){ if(ST.act===i&&stageOn&&ST.voice&&armed) speakAct(i); },ms||280);
 }
 function speakAct(i){
   hush();
@@ -1117,7 +1122,8 @@ new IntersectionObserver(function(e){
     document.getElementById("begin").hidden=true;
     if(!ST.started){ ST.started=true; if(!REDUCED&&ST.act===0) cam.dolly=1; }
   }
-  if(stageOn&&!was&&unlocked&&ST.voice) speakSoon(ST.act,500);
+  if(stageOn&&!was&&armed&&ST.voice) speakSoon(ST.act,500);
+  updateChip();
   if(!stageOn&&was) hush();
 },{threshold:[0,0.4,0.9]}).observe(document.getElementById("stage"));
 
@@ -1164,7 +1170,7 @@ function applyVersion(v,speak){
     pl.insertAdjacentHTML("beforeend",src.b);
   }
   save();
-  if(speak){ blip(520); hush(); if(stageOn&&unlocked&&ST.voice) speakSoon(ST.act,140); }
+  if(speak){ blip(520); hush(); if(stageOn&&armed&&ST.voice) speakSoon(ST.act,140); }
 }
 var vb=document.querySelectorAll("[data-vbtn]");
 for(var vi=0;vi<vb.length;vi++) vb[vi].addEventListener("click",function(){ applyVersion(this.getAttribute("data-vbtn"),true); });
@@ -1172,9 +1178,9 @@ for(var vi=0;vi<vb.length;vi++) vb[vi].addEventListener("click",function(){ appl
 /* ---------------------------------------------------------- controls */
 var sndB=document.getElementById("snd"), voxB=document.getElementById("vox"), inspB=document.getElementById("insp");
 sndB.onclick=function(){ ST.sound=!ST.sound; sndB.setAttribute("aria-pressed",ST.sound?"true":"false");
-  unlocked=true; syncAudio(); if(ST.sound){ audioAct(ACTS[ST.act]); } save(); };
+  arm(); syncAudio(); if(ST.sound){ audioAct(ACTS[ST.act]); } updateChip(); save(); };
 voxB.onclick=function(){ ST.voice=!ST.voice; voxB.setAttribute("aria-pressed",ST.voice?"true":"false");
-  unlocked=true; if(ST.voice&&stageOn) speakAct(ST.act); else hush(); save(); };
+  arm(); if(ST.voice&&stageOn) speakAct(ST.act); else hush(); updateChip(); save(); };
 inspB.onclick=function(){ ST.insp=!ST.insp; inspB.setAttribute("aria-pressed",ST.insp?"true":"false");
   cam.inspT=ST.insp?1:0; cam.kT=ST.insp?ACTS[ST.act].iK:1; cam.cxT=ACTS[ST.act].cx||0.5; cam.pyT=0;
   cv.style.touchAction=ST.insp?"none":"auto"; cv.style.pointerEvents=ST.insp?"auto":"none"; blip(ST.insp?980:420); };
@@ -1188,23 +1194,42 @@ document.getElementById("marks").onclick=function(){
   document.body.setAttribute("data-marks",on?"off":"on");
   this.setAttribute("aria-pressed",on?"false":"true");
 };
-var unlocked=false;
-function syncAudio(){ audioOn(unlocked&&ST.sound&&stageOn); }
-function unlock(){
-  if(unlocked) return; unlocked=true;
-  audioInit(); syncAudio();
-  try{ if(AC&&AC.state==="suspended") AC.resume(); }catch(e){}
-  if(ST.sound) audioAct(ACTS[ST.act]);
-  if(ST.voice&&stageOn) speakSoon(ST.act,200);
+var unlocked=false, armed=false, chipEl=document.getElementById("chip");
+function syncAudio(){ audioOn(armed&&ST.sound&&stageOn); }
+function audioLive(){ try{ return !!(AC&&AC.state==="running"); }catch(e){ return false; } }
+function updateChip(){ if(chipEl) chipEl.hidden = armed || !stageOn || (!ST.sound&&!ST.voice); }
+var ARMEV=["pointerdown","touchend","keydown","click"];
+function detachArm(){ for(var q=0;q<ARMEV.length;q++) window.removeEventListener(ARMEV[q],arm,true); }
+/* A scroll is not a user activation, so browsers will not start audio from one.
+   Keep listening for a real tap, click or key until the context is actually running. */
+function arm(){
+  var first=!armed;
+  unlocked=true; armed=true;
+  audioInit();
+  try{ if(AC&&AC.state!=="running") AC.resume(); }catch(e){}
+  if(first){
+    try{ document.getElementById("begin").hidden=true; }catch(e){}
+    if(ST.voice&&"speechSynthesis" in window){
+      try{ var w=new SpeechSynthesisUtterance(" "); w.volume=0; speechSynthesis.speak(w); }catch(e){}
+    }
+    syncAudio();
+    if(ST.sound) audioAct(ACTS[ST.act]);
+    if(ST.voice&&stageOn) speakSoon(ST.act,220);
+  } else if(!audioLive()) syncAudio();
+  updateChip();
+  if(audioLive()) detachArm();
 }
-["pointerdown","touchend","keydown","wheel"].forEach(function(ev){
-  window.addEventListener(ev,unlock,{passive:true,once:true});
-});
+for(var ae=0;ae<ARMEV.length;ae++) window.addEventListener(ARMEV[ae],arm,true);
+function softUnlock(){ unlocked=true; updateChip(); }
+window.addEventListener("wheel",softUnlock,{passive:true});
+window.addEventListener("touchmove",softUnlock,{passive:true});
+if(chipEl) chipEl.onclick=function(){ arm(); };
+window.ACID={ audio:function(){ return AC?AC.state:"no-context"; }, armed:function(){ return armed; } };
 function start(){
   document.getElementById("begin").hidden=true;
-  unlock();
+  arm();
   if(!ST.started){ ST.started=true; if(!REDUCED) cam.dolly=1; }
-  if(ST.voice&&stageOn) speakSoon(ST.act,220);
+  if(ST.voice&&stageOn&&armed) speakSoon(ST.act,220);
 }
 var drag=null;
 cv.addEventListener("pointerdown",function(e){ if(!ST.insp) return; drag={x:e.clientX,y:e.clientY,cx:cam.cxT,py:cam.pyT}; cv.setPointerCapture(e.pointerId); });
