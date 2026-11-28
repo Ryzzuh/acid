@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An essay in two versions with a nine-act animated chart of ten thousand people: one person one vote, the bell, the right skew, the national accounts, the circulation, and the cracks the swing leaves in the parts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Advanced Capitalistic Imperial Democracy (A.C.ID)">
+<meta property="og:description" content="An essay in two versions with a nine-act animated chart of ten thousand people: one person one vote, the bell, the right skew, the national accounts, the circulation, and the cracks the swing leaves in the parts.">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Advanced Capitalistic Imperial Democracy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/* Layout: reading column over a sticky instrument stage; nine acts scroll across it.
+   Palette: corroded plate — ink ground, bone type, verdigris / brass / oxide for the three dimensions.
+   Verdigris is what copper looks like while it is losing. */
+:root{
+  --bg:#0a0d12; --bg2:#070a0e; --panel:rgba(13,17,24,.95); --panel2:rgba(16,21,29,.96);
+  --fg:#e9e4d9; --dim:#8d949e; --rule:rgba(233,228,217,.16); --rule2:rgba(233,228,217,.08);
+  --a:#54b8aa; --b:#d7a53f; --c:#c15a46; --hl:rgba(84,184,170,.20); --scrim:rgba(7,10,14,.80);
+  --seal:var(--a);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
+  --bg:#efeae0; --bg2:#e6e0d4; --panel:rgba(252,250,245,.97); --panel2:rgba(252,250,245,.98);
+  --fg:#15181d; --dim:#5a6067; --rule:rgba(21,24,29,.20); --rule2:rgba(21,24,29,.10);
+  --a:#1f7e73; --b:#8e5f0e; --c:#9c3a28; --hl:rgba(31,126,115,.16); --scrim:rgba(230,224,212,.84);
+  color-scheme:light;
+}}
+:root[data-theme="light"]{
+  --bg:#efeae0; --bg2:#e6e0d4; --panel:rgba(252,250,245,.97); --panel2:rgba(252,250,245,.98);
+  --fg:#15181d; --dim:#5a6067; --rule:rgba(21,24,29,.20); --rule2:rgba(21,24,29,.10);
+  --a:#1f7e73; --b:#8e5f0e; --c:#9c3a28; --hl:rgba(31,126,115,.16); --scrim:rgba(230,224,212,.84);
+  color-scheme:light;
+}
+:root[data-ver="reimagined"]{ --seal:var(--c) }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--panel2)}
+.wrap{max-width:68ch;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6.4vw,3.6rem);line-height:1.04;letter-spacing:-.024em}
+h2{font-size:clamp(1.3rem,3.1vw,1.8rem);line-height:1.16;letter-spacing:-.012em}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.655rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.eyebrow b{color:var(--seal);font-weight:500}
+
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel2);border-bottom:1px solid var(--rule);backdrop-filter:blur(14px)}
+.hdr .wrap{max-width:1180px;display:flex;align-items:center;gap:12px;padding-block:8px;min-height:50px}
+.mark{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--fg);white-space:nowrap;text-transform:uppercase}
+.mark i{color:var(--seal);font-style:normal}
+.hdr .spring{flex:1 1 auto;min-width:0}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:.625rem;letter-spacing:.11em;text-transform:uppercase;padding:6px 9px;background:transparent;color:var(--dim);border:0;cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--seal);color:var(--bg)}
+.seg button:focus-visible,.ic:focus-visible,.btn:focus-visible,.dot:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.ic{font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;padding:6px 8px;border:1px solid var(--rule);border-radius:2px;background:transparent;color:var(--dim);cursor:pointer;text-transform:uppercase}
+.ic[aria-pressed="true"]{color:var(--fg);border-color:var(--seal);box-shadow:inset 0 0 0 1px var(--seal)}
+@media (max-width:620px){ .hdr .mark span{display:none} }
+
+.hero{position:relative;overflow:hidden;padding-block:clamp(44px,9vh,96px) 30px;border-bottom:1px solid var(--rule2)}
+#hcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.heroin{position:relative;z-index:1}
+.heroline{display:block;margin-bottom:20px;color:var(--seal)}
+h1.acid{font-size:clamp(3.1rem,12.5vw,7rem);line-height:.9;letter-spacing:-.045em;margin:0}
+h1.acid i{font-style:normal;color:var(--seal)}
+.hero .stand{font-size:clamp(1.06rem,2.4vw,1.32rem);color:var(--fg);max-width:40ch;margin-top:26px;font-style:italic;line-height:1.46}
+.hero .thesis{font-family:var(--mono);font-size:.66rem;line-height:1.85;letter-spacing:.05em;color:var(--dim);max-width:54ch;margin-top:18px;text-transform:uppercase}
+.pick{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pick .seg button{font-size:.7rem;padding:10px 14px}
+.pick .note{font-family:var(--mono);font-size:.63rem;color:var(--dim);letter-spacing:.06em}
+.rulebar{height:1px;background:var(--rule);margin:34px 0 0}
+
+.essay{padding-block:40px 56px}
+.essay .legend{font-family:var(--mono);font-size:.63rem;color:var(--dim);letter-spacing:.05em;display:flex;gap:8px;align-items:baseline;margin-bottom:26px;line-height:1.5}
+.essay .legend s{text-decoration:none;background:linear-gradient(transparent 60%,var(--hl) 60%);padding:0 2px;color:var(--fg)}
+.essay h2{margin-bottom:12px}
+.essay section{margin-bottom:34px}
+.essay section>.eyebrow{display:block;margin-bottom:10px}
+.essay p+p{margin-top:14px}
+.essay .src{font-style:normal;background:linear-gradient(transparent 60%,var(--hl) 60%);box-shadow:inset 0 -1px 0 var(--seal)}
+body[data-marks="off"] .essay .src{background:none;box-shadow:none}
+.essay .vtitle{font-family:var(--mono);font-size:.63rem;letter-spacing:.16em;color:var(--seal);text-transform:uppercase;display:block}
+.essay details{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.esummary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding-block:20px}
+.esummary::-webkit-details-marker{display:none}
+.esummary:focus-visible{outline:2px solid var(--seal);outline-offset:4px}
+.esummary .etoggle{margin-left:auto;font-family:var(--mono);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);border:1px solid var(--rule);border-radius:2px;padding:8px 12px;white-space:nowrap}
+.esummary:hover .etoggle{color:var(--fg);border-color:var(--seal)}
+.etoggle i{font-style:normal}
+.etoggle [data-open]{display:none}
+.essay details[open] .etoggle [data-closed]{display:none}
+.essay details[open] .etoggle [data-open]{display:inline}
+.essay details[open] .esummary{border-bottom:1px solid var(--rule2)}
+.essay .legend{margin-top:24px}
+.essay details>#essay{padding-bottom:8px}
+.launch{padding-block:46px 58px}
+.launch h2{margin:12px 0 10px}
+.launch .ltext{color:var(--dim);max-width:48ch}
+.cue{margin-top:40px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--seal);color:var(--fg);background:transparent;border-radius:2px;cursor:pointer}
+.btn:hover{background:var(--seal);color:var(--bg)}
+
+.experience{position:relative;background:var(--bg2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stage{position:sticky;top:0;z-index:3;height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:520px;overflow:hidden}
+#cv{display:block;width:100%;height:100%;pointer-events:none}
+.hud{position:absolute;inset:0;pointer-events:none}
+.rail{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;pointer-events:auto;z-index:3}
+.dot{width:26px;height:16px;display:flex;align-items:center;justify-content:flex-end;background:none;border:0;cursor:pointer;padding:0}
+.dot i{display:block;width:15px;height:2px;background:var(--rule);transition:all .25s}
+.dot[aria-current="true"] i{width:26px;height:3px;background:var(--seal)}
+.dot:hover i{background:var(--fg)}
+.ctl{position:absolute;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:7px;pointer-events:auto;z-index:4;flex-wrap:wrap}
+.ctl button{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border:1px solid var(--rule);background:var(--panel);color:var(--dim);border-radius:2px;cursor:pointer}
+.ctl button:hover{color:var(--fg);border-color:var(--seal)}
+.ctl button[aria-pressed="true"]{color:var(--bg);background:var(--seal);border-color:var(--seal)}
+.begin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--scrim);z-index:5;pointer-events:auto;padding:20px;text-align:center}
+.begin p{font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;color:var(--dim);max-width:34ch;text-transform:uppercase;line-height:1.7}
+.acts{position:relative;margin-top:calc(-1 * (100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));z-index:2;pointer-events:none}
+.act{min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;padding-bottom:9svh}
+.plate{pointer-events:auto;background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--rule);padding:18px 20px;max-width:46ch;margin-left:max(16px,env(safe-area-inset-left,0px));margin-right:max(16px,env(safe-area-inset-right,0px));backdrop-filter:blur(10px);border-radius:2px;opacity:.18}
+.act[data-live="1"] .plate{border-left-color:var(--seal)}
+.plate .eyebrow{display:block;margin-bottom:7px}
+.plate h2{margin-bottom:9px}
+.plate p{font-size:.97rem;line-height:1.56;position:relative;transition:color .35s}
+.plate[data-reading="1"] p{color:var(--dim)}
+.plate[data-reading="1"] p.now{color:var(--fg)}
+.plate p.now::before{content:"";position:absolute;left:-11px;top:.3em;bottom:.25em;width:2px;background:var(--seal);border-radius:1px}
+.plate p+p{margin-top:10px}
+.plate .src{font-style:normal;background:linear-gradient(transparent 60%,var(--hl) 60%)}
+.plate .fig{font-family:var(--mono);font-size:.82rem;color:var(--b);font-style:normal}
+@media (max-width:899px){
+  .act{padding-bottom:5svh}
+  .plate{padding:14px 16px;margin-right:max(44px,env(safe-area-inset-right,0px));max-height:44svh;overflow-y:auto}
+  .plate h2{font-size:1.2rem}
+  .plate p{font-size:.89rem;line-height:1.5}
+  .plate p+p{margin-top:8px}
+}
+@media (min-width:900px){ .act{align-items:center;padding-bottom:0} .plate{margin-left:max(40px,env(safe-area-inset-left,0px));max-width:36ch} }
+
+.coda{padding-block:60px 70px}
+.coda .big{font-size:clamp(1.3rem,3.6vw,2rem);line-height:1.26;letter-spacing:-.014em;max-width:34ch}
+.coda .dims{display:grid;gap:14px;margin:36px 0 0;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.dim{border-top:2px solid var(--k);padding-top:11px}
+.dim .eyebrow{color:var(--k);display:block;margin-bottom:5px}
+.dim p{font-size:.92rem;color:var(--dim);line-height:1.5}
+.dim b{color:var(--fg);font-weight:600;display:block;font-size:1rem;margin-bottom:3px}
+.foot{margin-top:52px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:.63rem;color:var(--dim);letter-spacing:.04em;line-height:1.85}
+.foot a{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){ *{transition-duration:.01ms !important} }
+</style>
+
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap">
+    <div class="mark"><i>A.C.ID</i> <span>Advanced Capitalistic Imperial Democracy</span></div>
+    <div class="spring"></div>
+    <div class="seg" role="group" aria-label="Essay version">
+      <button type="button" data-vbtn="faithful" aria-pressed="false">Faithful</button>
+      <button type="button" data-vbtn="reimagined" aria-pressed="true">Reimagined</button>
+    </div>
+    <button type="button" class="ic" id="snd" aria-pressed="true" title="Sound and music">♪</button>
+    <button type="button" class="ic" id="vox" aria-pressed="true" title="Voice narration">Voice</button>
+  </div>
+</header>
+
+<main>
+  <section class="band hero" id="hero">
+    <canvas id="hcv" aria-hidden="true"></canvas>
+    <div class="wrap heroin">
+      <p class="eyebrow heroline">Advanced &middot; Capitalistic &middot; Imperial &middot; Democracy</p>
+      <h1 class="acid">A<i>.</i>C<i>.</i>I<i>.</i>D</h1>
+      <p class="stand">We are taught that we live on a pendulum. We are never taught to ask why the pendulum swings &mdash; or what it is bolted to.</p>
+      <p class="thesis">An essay in two versions &middot; nine acts &middot; ten thousand people, drawn one at a time, from one person one vote to the cracks it leaves in the parts</p>
+      <div class="pick">
+        <div class="seg" role="group" aria-label="Essay version">
+          <button type="button" data-vbtn="faithful" aria-pressed="false">Faithful &times;3</button>
+          <button type="button" data-vbtn="reimagined" aria-pressed="true">Reimagined</button>
+        </div>
+        <span class="note" id="pickNote">The same idea, told as a machine with three governors.</span>
+      </div>
+      <div class="rulebar"></div>
+    </div>
+  </section>
+
+  <section class="band essay">
+    <div class="wrap">
+      <details id="essayBox">
+      <summary class="esummary">
+        <span class="vtitle" id="vtitle">Version I &mdash; Faithful expansion</span>
+        <span class="etoggle"><i data-closed>Read the essay</i><i data-open>Hide the essay</i></span>
+      </summary>
+      <p class="legend"><s>underlined</s> <span>Text carried over from the original essay, unchanged. Everything else is expansion. <button type="button" class="ic" id="marks" aria-pressed="true" style="margin-left:6px">Marks</button></span></p>
+      <div id="essay">
+        <section>
+          <span class="eyebrow">I &middot; The thesis</span>
+          <h2>The swing is the product, not the fault</h2>
+          <p><em class="src">Capitalism Imperial Democracy is a notion that the &ldquo;confluence&rdquo; of these ideals begets (and affords) a system that swings between two halves of a voting population.</em> The swing is the point. It is not a malfunction that arrives late in the life of such a system; it is the behaviour the combination was always going to produce, because each ideal supplies something the other two cannot, and each requires something the other two are willing to sell.</p>
+          <p>We are taught that we live on a pendulum &mdash; that the arc from one half to the other <em>is</em> the politics, and that our job is to pull on our side of it. We are not taught to ask what the pendulum is mounted to, who sized the bob, or why the arc never widens far enough to reach the mounting. The blinders are not an accident of the design. They are a component of it.</p>
+          <p><em class="src">Those halves could be across many dimensions.</em> Left and right, city and country, owner and renter, credentialled and not, native and arrived. The dividing line is not load-bearing. What matters is only that there are two of them, that they are kept roughly equal in size, and that the line between them can be moved cheaply from outside.</p>
+        </section>
+        <section>
+          <span class="eyebrow">II &middot; The three dimensions</span>
+          <h2>One is equal, one compounds, one remembers</h2>
+          <p><em class="src">But the main dimensions are 1 person 1 vote (Democracy), Capital (Capitalism) and Institution (Imperial).</em> Call them A, B and C.</p>
+          <p>A is the only one that is formally equal. It is issued once per body, it cannot be accumulated, and it is destroyed in the act of being spent. B is its opposite: unequal at issue, compounding in private, and fully retained between elections &mdash; which is to say it is the only one of the three that can afford to wait. C is neither equal nor liquid. It is the standing inheritance of a state: courts, charters, bureaus, treaties, borders, a central bank's mandate, the standing army of procedure. C is slow, it holds no preferences of its own, and it will go on enforcing whatever it was last pointed at.</p>
+        </section>
+        <section>
+          <span class="eyebrow">III &middot; The exploit</span>
+          <h2>Whatever can wait sets the price for whatever cannot</h2>
+          <p><em class="src">It is likely that any of these dimensions could be exploited by the other. Primarily between dimensions A and B.</em> The asymmetry is in the clock. A arrives in identical units on a fixed schedule and expires within hours. B arrives in unlimited units continuously and never has to be used at all.</p>
+          <p>So B does not need to defeat A, and attempting it would be a strategic error: it needs only to set the terms on which A is offered its choice &mdash; the shortlist, the salience, the question on the ballot, and the mood in which the question is read. <em class="src">C is fairly stable and can interact with A and B.</em> That stability is exactly what makes C worth capturing. A policy wins an argument for a cycle; a statute, a mandate, a treaty or a court holds it for a generation. The prize was never the win. The prize is the ratchet.</p>
+        </section>
+        <section>
+          <span class="eyebrow">IV &middot; The imperial dimension</span>
+          <h2>What C does when it reaches past the border</h2>
+          <p>&ldquo;Imperial&rdquo; here is a description of reach, not a slur. An institution is imperial when its rules bind people who never voted for it. That is not rare and it is not hidden: it is most of the architecture.</p>
+          <p>It operates at four pressures. <b>Treaty and bloc</b> &mdash; a single market whose standards become the world's because no exporter can afford a second production line, a defence pact whose Article 5 converts one state's border into thirty states' border. <b>Sanction</b> &mdash; exclusion from dollar clearing or from the messaging layer that moves payments, which needs no soldier and ends an economy's week. <b>Military</b> &mdash; a basing network and a handful of carrier groups, which is less a plan to invade than a standing statement about whose shipping lanes these are. <b>Economic</b> &mdash; conditional lending that arrives with a fiscal programme attached, and export controls on the three or four chokepoints in a supply chain, which let one capital decide what another country is allowed to build this decade.</p>
+          <p>None of these requires a vote from the governed. All of them are C: slow, inherited, pointed once and enforced thereafter. And every one of them is a surface that B can reach through, because the body that writes a standard, prices a sanction or licenses an export is reachable by exactly the kind of patient, well-funded attention that B has and A does not.</p>
+        </section>
+        <section>
+          <span class="eyebrow">V &middot; The cynic's reading</span>
+          <h2>No conspiracy is required, which is the hard part</h2>
+          <p><em class="src">The cynic can fairly assume that those who hold the wealth hold the power. The power to manipulate the labour market, the economy and the media. And through these mechanisms manipulate policy.</em></p>
+          <p>Nothing in that assumption requires a meeting. A labour market loose enough to hold wages down also holds attention short. An economy whose asset prices are defended manufactures a constituency that defends them back. A media business funded by attention will sell whichever division holds it, and the cheapest division to sell is the one already drawn on the ballot. Each is a rational local decision; policy is the sediment they leave behind.</p>
+          <p>The modern refinement is that the manipulation no longer needs to be persuasive. It only needs to be ambient &mdash; a feed that decides which half of A is angry this quarter, and about whom. Persuasion is expensive and leaves fingerprints. Salience is cheap, and looks like weather.</p>
+        </section>
+        <section>
+          <span class="eyebrow">VI &middot; The corrosion</span>
+          <h2>The acid is the by-product, not the accident</h2>
+          <p>Here is the part the pendulum story leaves out. The longer the tail of the distribution, the harder the machine has to work to keep the two halves balanced &mdash; and a swing that has to work harder does not swing wider in a vacuum. It bashes into its constraints.</p>
+          <p>On one side the constraint is capital: the arc overshoots into a boom and comes back as a recession, and each cycle transfers a little more from the people who had to sell into it to the people who could afford to wait it out. On the other side the constraint is institution: each hard contact spends a little of the stock of belief that the thing is impartial, and what comes back is distrust, and then the ordinary corruption that distrust makes rational.</p>
+          <p>Those contacts leave marks. Not dramatic ones &mdash; hairline cracks in the parts, the kind that are only visible when you already know where to look. The green on the metal is not decoration; it is the metal losing. A system can run for a very long time while corroding, which is precisely why corrosion is such a poor alarm and such a good description.</p>
+        </section>
+      </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="band launch">
+    <div class="wrap">
+      <p class="eyebrow">The experience</p>
+      <h2>Nine acts, ten thousand people</h2>
+      <p class="ltext">It opens flat and honest and ends in hairline cracks. Sound and narration are on, and an act only turns over once its card is fully in view.</p>
+      <div class="cue">
+        <button type="button" class="btn" id="go">Run the chart &darr;</button>
+        <span class="note eyebrow">9 acts &middot; 10,000 people &middot; sound on</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="experience" id="exp">
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <div class="hud">
+        <div class="rail" id="rail"></div>
+        <div class="ctl">
+          <button type="button" id="prev" title="Previous act">&uarr; Prev</button>
+          <button type="button" id="next" title="Next act">&darr; Next</button>
+          <button type="button" id="replay">Replay</button>
+          <button type="button" id="insp" aria-pressed="false">Inspect</button>
+        </div>
+      </div>
+      <div class="begin" id="begin">
+        <button type="button" class="btn" id="beginBtn">Begin</button>
+        <p>Sound and narration are on. Press begin, or just keep scrolling.</p>
+      </div>
+    </div>
+    <div class="acts" id="acts">
+      <div class="act" id="act-overture"><div class="plate"><span class="eyebrow">Act I</span><h2>One Person, One Column</h2><p>Ten thousand columns, one for each person, every one exactly the same height. This is dimension A at rest: one person, one vote. It is the widest chart here, and the only flat one until the very end.</p><p>At this width each person is a fraction of a pixel. Press Inspect and drag: every one of them has arms.</p></div></div>
+      <div class="act" id="act-bell"><div class="plate"><span class="eyebrow">Act II</span><h2>The Ideal Distribution</h2><p>Now let height stand for what a person holds &mdash; wealth, and the power that comes with it. The axis stops being a list of people and becomes a scale of holdings; the figures pile up where they land.</p><p>The standard picture of a population is a bell: most near the middle, few at either edge. <em class="src">This is the dynamic that capitalism and democracy would work in</em> an ideal world. The median voter is a real person, and the mean is a place where people live.</p></div></div>
+      <div class="act" id="act-skew"><div class="plate"><span class="eyebrow">Act III</span><h2>The Right Skew</h2><p>Real distributions are not bells. They are right-skewed: a wall of people on the floor and a long thin tail running off the chart. Watch the vertical scale rebuild itself to keep the wall on the page.</p><p>The mean has walked out of the middle and nobody lives where it stands now. Under this shape the position of the few at the tail changes what it is rational for them to do &mdash; scarcity below, something near unlimited optionality above.</p></div></div>
+      <div class="act" id="act-data"><div class="plate"><span class="eyebrow">Act IV &middot; The evidence</span><h2>The Same Shape, Drawn From the Accounts</h2><p>That curve was not invented for the argument. Here are the national accounts: <span class="fig">$110.98 trillion</span> of world output across about 190 reporting economies, and <span class="fig">$24.43 trillion</span> of merchandise exports moving between them.</p><p>Fit a rank-size curve to it and you get an exponent near 1.1 &mdash; the same family of shape, one scale up. The average economy is larger than roughly four out of five economies. The mean is not where countries live either.</p></div></div>
+      <div class="act" id="act-flow"><div class="plate"><span class="eyebrow">Act V &middot; The flow</span><h2>It Does Not Sit Still</h2><p>Goods out, goods in, and a balance that settles somewhere. Watch where the colour goes: it enters wide and cool across many small economies and leaves hot and narrow through a few large ones.</p><p>Three exporters move nearly a third of it between them. The flow is not a metaphor here &mdash; it is the mechanism by which a distribution keeps its shape while every individual unit inside it moves.</p></div></div>
+      <div class="act" id="act-capture"><div class="plate"><span class="eyebrow">Act VI</span><h2>The Cynic's Reading</h2><p><em class="src">Those who hold the wealth hold the power. The power to manipulate the labour market, the economy and the media. And through these mechanisms manipulate policy.</em></p><p>The columns now stand for what each percentile holds, not how many people are in it. The camera has walked to the far end: the tail is nearest, the other ninety-nine per cent recede to a vanishing point, and the tail itself does not end. It runs on, ad infinitum.</p></div></div>
+      <div class="act" id="act-swing"><div class="plate"><span class="eyebrow">Act VII</span><h2>The Swing Hits the Walls</h2><p><em class="src">A system that swings between two halves of a voting population.</em> The seam is interchangeable, and that is the tell. Note what does not move while the halves take turns.</p><p>The longer the tail, the harder the machine must work to keep the two halves level &mdash; and the harder it works, the harder it strikes its constraints. Capital answers with booms and recessions. Institution answers with distrust and the corruption that distrust makes rational. Each contact leaves a crack.</p></div></div>
+      <div class="act" id="act-axis"><div class="plate"><span class="eyebrow">Act VIII</span><h2>The Stable Axis</h2><p><em class="src">It is likely that any of these dimensions could be exploited by the other. Primarily between dimensions A and B. C is fairly stable and can interact with A and B.</em></p><p>C reaches further than its borders: treaty and bloc, sanction, basing, conditional lending, export control. It holds no preference of its own and enforces whatever it was last pointed at &mdash; which is exactly why it is worth reaching. A policy wins a cycle. A statute holds a generation.</p></div></div>
+      <div class="act" id="act-coda"><div class="plate"><span class="eyebrow">Act IX</span><h2>What the Shape Permits</h2><p>Back to the flat chart &mdash; ten thousand identical columns, the only shape in this sequence the system actually promises. Every other shape you have just watched is a shape it permits.</p><p>The confluence does not have to be corrupted to produce the swing. The swing is what the confluence produces while it is working, and the corrosion is what working costs.</p></div></div>
+    </div>
+  </div>
+
+  <section class="band coda">
+    <div class="wrap">
+      <p class="eyebrow">The thought, finished</p>
+      <p class="big" id="codaBig">If only all could see the true nature of the machine &mdash; not the arc, but the mounting it is bolted to.</p>
+      <div class="dims">
+        <div class="dim" style="--k:var(--a)"><span class="eyebrow">Dimension A</span><p><b>One person, one vote</b>Equal at issue. Cannot be saved. Expires on use. The only dimension that is honest about what it is.</p></div>
+        <div class="dim" style="--k:var(--b)"><span class="eyebrow">Dimension B</span><p><b>Capital</b>Unequal at issue. Compounds. Never expires. The only dimension that can afford to wait &mdash; so it prices the one that cannot.</p></div>
+        <div class="dim" style="--k:var(--c)"><span class="eyebrow">Dimension C</span><p><b>Institution</b>Slow, stable, indifferent, and reaching well past its own border. Enforces the last preference it was given. The prize is not the win; the prize is the ratchet.</p></div>
+      </div>
+      <p class="foot">The ten thousand people are a model, not a dataset: the bell is a normal distribution, the skew a Pareto tail, and every figure quoted on those acts is computed from those shapes and nothing else.<br>
+      The national figures in Acts IV and V are real and approximate: world GDP of $110.98tn for 2024 and world merchandise exports of $24.43tn for 2024, with the United States at $29.18tn, China at $18.74tn and China, the United States and Germany exporting $3.6tn, $2.07tn and $1.68tn. The rank-size curve drawn over them is a fit, not a measurement, and the "four out of five" figure follows from that fit.<br>
+      Sources: <a href="https://fred.stlouisfed.org/data/NYGDPMKTPCDWLD.txt">World Bank world GDP via FRED</a> &middot; <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CD">World Bank GDP indicator</a> &middot; <a href="https://www.wto.org/english/res_e/booksp_e/trade_outlook24_e.pdf">WTO trade outlook</a> &middot; <a href="https://www.statista.com/statistics/264623/leading-export-countries-worldwide">leading exporters</a>.<br>
+      Use &uarr; &darr; or the rail to move between acts. The act only changes once a card is fully in view, so the voice, the words and the chart stay together.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var N=10000, BINS=300, ECON=190, ALPHA=1.124, GDP1=29.18, WORLD=110.98, EXPORTS=24.43, REDUCED=false;
+try{ REDUCED=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+
+/* ------------------------------------------------------------- copy */
+var RE_ACTS=[
+ {t:"The Count", b:"<p>Ten thousand hands, each raised to exactly the same height. The first governor is a ledger of bodies: it cannot tell a saint from a thief, it counts hands and stops.</p><p>This is not a defect. It is the only promise the machine makes that it can actually keep. Press Inspect and drag &mdash; every one of them is a person.</p>"},
+ {t:"The Brochure", b:"<p>On the brochure the population is a hill. Everybody stands somewhere on the slope, nobody stands high enough to see over the weather, and the crowd is thickest in the middle because the middle is where the machine returns things.</p><p>It is a good hill. It has never been photographed.</p>"},
+ {t:"The Drift", b:"<p>In the field the hill has drifted. The crowd has slid to the floor, and a few have gone up so far that they are no longer in the same picture &mdash; they are weather now, not people.</p><p>Stand at the floor and look right: the tail runs off the edge of the page, and the page has to be redrawn to hold it.</p>"},
+ {t:"The Same Shape, One Scale Up", b:"<p>You may say the hill is a story. Then take the ledgers instead. <span class=\"fig\">$110.98 trillion</span> of output, about 190 economies to share it between, <span class=\"fig\">$24.43 trillion</span> of goods crossing borders.</p><p>Fit a curve and the machine's own handwriting appears at the scale of nations: the average economy is bigger than four out of five economies. Countries do not live at the mean either.</p>"},
+ {t:"The Circulation", b:"<p>Nothing here is still. Goods leave, goods arrive, and the colour travels with them: in cool and wide across the many, out hot and narrow through the few.</p><p>Three exporters move close to a third of it. The shape holds precisely because everything inside it is moving &mdash; that is what a circulation is, and what it is for.</p>"},
+ {t:"The View From The Tail", b:"<p>Stand at the tail and look left. There is no left; there is a plain, a haze, and ten thousand small figures receding to a point, not one of them tall enough to see over.</p><p>Look right instead and there is no edge either. The tail does not terminate; it simply thins, and keeps going, ad infinitum. Nobody up here has to be wicked. They only have to be rational, one decision at a time.</p>"},
+ {t:"The Trick, and What It Costs", b:"<p>The machine cuts the population in half &mdash; along any seam at all; the seam is interchangeable &mdash; and lets each half win, alternately, forever. Each half feels the win as a victory and the loss as a theft, and both are correct.</p><p>But a longer tail is a heavier bob. The arc overshoots, and the arc has walls: one of capital, which answers in booms and recessions, one of stone and paperwork, which answers in distrust and then in the corruption distrust excuses. Listen for the contact. That sound is the parts.</p>"},
+ {t:"The Monument", b:"<p>The third governor is made of stone and paperwork: courts, seals, a border, a bureau whose window closes at four. It wants nothing. It remembers everything.</p><p>And it reaches: a standard that becomes the world's because no factory can afford two production lines, a payment rail that can be closed on a Tuesday, a licence that decides what another country may build this decade. Point it once and it enforces long after everyone who pointed it is dead.</p>"},
+ {t:"The Warranty", b:"<p>The machine is not breaking. This is what it looks like when it runs.</p><p>The flat chart &mdash; ten thousand identical figures, each exactly as tall as the next &mdash; is the only shape it ever actually promised. Every other shape you have just watched is a shape it permits. The warranty covers the mechanism. It was never going to cover the outcome.</p>"}
+];
+var RE_ESSAY='<section><span class="eyebrow">I &middot; The specification</span><h2>Three governors, which is one more than a machine can usually survive</h2>'
++'<p>The first governor is the <b>Count</b>. It is issued one to a body, it cannot be saved, and it is destroyed in the act of being used. The Count cannot tell a saint from a thief; it counts hands and stops. This is not a defect. It is the only promise the machine makes that it is actually able to keep.</p>'
++'<p>The second governor is the <b>Pump</b>. It is unequal at the factory. It compounds in the dark. It does not expire. Give the Pump a century and it will still be holding what it held on the first morning, plus interest.</p>'
++'<p>The third governor is the <b>Monument</b>. The Monument is made of stone and paperwork: courts, charters, seals, a border, a bureau with a window that closes at four. It wants nothing. It remembers everything. Point it at something once and it will go on enforcing that thing long after everyone who pointed it is dead.</p></section>'
++'<section><span class="eyebrow">II &middot; The fault</span><h2>The fault is not in any governor. The fault is the clock</h2>'
++'<p>The Count must be spent today. The Pump may wait. In every machine ever built, the part that can wait sets the price for the part that cannot.</p>'
++'<p>So the Pump never fights the Count &mdash; that would be vulgar, and losing is expensive. It learns instead to speak in the Count&rsquo;s own voice. It buys the room the voting happens in: the shortlist, the weather, the question, and the mood in which the question is read. The Count still swings freely. It simply swings between two options that were both acceptable to the Pump before the doors opened.</p></section>'
++'<section><span class="eyebrow">III &middot; The two halves</span><h2>The trick it performs twice a decade</h2>'
++'<p>It cuts the population in half &mdash; along any seam at all, the seam is not important, the seam is interchangeable &mdash; and then it lets each half win. Alternately. Forever.</p>'
++'<p>Each half experiences the win as a victory and the loss as a theft, and both halves are correct, and neither half&rsquo;s turn touches the tall thin thing standing at the edge of the chart that never moves. We are raised to watch the arc and to pull on our side of it. Nobody is raised to ask what the pendulum is bolted to. The blinders come fitted; they are not an aftermarket part.</p>'
++'<p>Ask the machine what it is for and it will tell you: the people choose. It is telling the truth. It is answering a different question.</p></section>'
++'<section><span class="eyebrow">IV &middot; The Monument&rsquo;s reach</span><h2>Rules that bind people who never voted for them</h2>'
++'<p>The Monument does not stop at the border, and it never has. A single market writes a standard and the standard becomes the world&rsquo;s, because no factory on earth can afford a second production line. A defence pact turns one state&rsquo;s frontier into thirty states&rsquo; frontier with a single clause. A payment rail is closed on a Tuesday and an economy discovers on Wednesday what its sovereignty was actually denominated in.</p>'
++'<p>Add the quieter instruments: a loan that arrives with a fiscal programme stapled to it, a licence regime on the four chokepoints of a supply chain, a basing network that is less a plan to invade than a standing remark about whose shipping lanes these are. None of it requires a vote from the governed. All of it is the Monument &mdash; slow, inherited, pointed once.</p>'
++'<p>Which is why the Pump is so patient with it. You cannot buy an election in another country cheaply. You can be extremely well represented in the room where the standard is written.</p></section>'
++'<section><span class="eyebrow">V &middot; The weather</span><h2>They are weather now, not people</h2>'
++'<p>On the brochure the population is a hill, and everyone stands somewhere on the slope, and the crowd is thickest in the middle because the middle is where the machine returns things.</p>'
++'<p>In the field the hill has drifted. The crowd has slid to the floor and a few have gone up so far that they are no longer in the same picture. Stand at the floor and look right: the tail runs off the edge of the page. Stand at the tail and look left and there is no left; there is a plain, a haze, and ten thousand small figures receding to a point, and from up there not one of them is tall enough to see over.</p>'
++'<p>Nobody up there has to be wicked. That is the quiet horror of the design. They only have to be rational, locally, one decision at a time, in a position where their private preferences and the public ones are the same object.</p></section>'
++'<section><span class="eyebrow">VI &middot; The acid</span><h2>Corrosion is not a failure mode. It is an output</h2>'
++'<p>A longer tail is a heavier bob, and a heavier bob needs a harder swing to stay level. The arc overshoots. And the arc has walls.</p>'
++'<p>One wall is the Pump&rsquo;s: the overshoot arrives as a boom and departs as a recession, and every cycle moves a little more from those who had to sell into it to those who could afford to wait it out. The other wall is the Monument&rsquo;s: each hard contact spends some of the belief that the thing is impartial, and what comes back is distrust, and after distrust, the ordinary corruption that distrust makes reasonable.</p>'
++'<p>Each contact leaves a mark. Hairline, mostly. The green on the metal is not a finish; it is the metal losing. A machine can run a very long time while corroding, which is exactly what makes corrosion such a poor alarm and such an accurate description. The warranty covers the mechanism. It was never going to cover the outcome.</p></section>';
+
+/* ------------------------------------------------- shapes and layouts */
+function alloc(w){
+  var s=0,i; for(i=0;i<w.length;i++)s+=w[i];
+  var raw=[],c=[],used=0;
+  for(i=0;i<w.length;i++){ raw[i]=w[i]/s*N; c[i]=Math.floor(raw[i]); used+=c[i]; }
+  var ord=[]; for(i=0;i<w.length;i++)ord.push(i);
+  ord.sort(function(p,q){ return (raw[q]-Math.floor(raw[q]))-(raw[p]-Math.floor(raw[p])); });
+  var k=0; while(used<N){ c[ord[k%ord.length]]++; used++; k++; }
+  return c;
+}
+function fromCounts(c){
+  var fx=new Float32Array(N), by=new Float32Array(N), i=0, b, k, ms=0;
+  for(b=0;b<c.length;b++){ if(c[b]>ms)ms=c[b];
+    for(k=0;k<c[b];k++){ fx[i]=(b+0.5)/c.length; by[i]=k; i++; } }
+  return {fx:fx,by:by,cols:c.length,maxStack:Math.max(1,ms),counts:c};
+}
+function layoutFlat(){
+  var fx=new Float32Array(N), by=new Float32Array(N);
+  for(var i=0;i<N;i++){ fx[i]=(i+0.5)/N; by[i]=0; }
+  return {fx:fx,by:by,cols:N,maxStack:1,flat:true};
+}
+var wBell=[],wSkew=[],i0,u0;
+for(i0=0;i0<BINS;i0++){ u0=(i0+0.5)/BINS;
+  wBell.push(Math.exp(-0.5*Math.pow((u0-0.5)/0.13,2)));
+  wSkew.push(Math.pow(u0+0.07,-1.7));
+}
+var L_FLAT=layoutFlat(), L_BELL=fromCounts(alloc(wBell)), L_SKEW=fromCounts(alloc(wSkew));
+
+function layoutSwing(){
+  var fx=new Float32Array(N), by=new Float32Array(N), side=new Int8Array(N);
+  var BW=100, L0=16, R0=166, TAILN=100, body=N-TAILN, n0=0, n1=0, i, s, k;
+  for(i=0;i<body;i++){
+    s=((i*2654435761)>>>0)&1; side[i]=s; k=(s?n1++:n0++);
+    fx[i]=((s?R0:L0)+(k%BW)+0.5)/BINS; by[i]=Math.floor(k/BW);
+  }
+  for(i=body;i<N;i++){ side[i]=2; fx[i]=288.5/BINS; by[i]=(i-body); }
+  var order=new Int32Array(N), o=0, q;
+  for(q=0;q<N;q++) if(side[q]===0) order[o++]=q;
+  for(q=0;q<N;q++) if(side[q]===1) order[o++]=q;
+  for(q=0;q<N;q++) if(side[q]===2) order[o++]=q;
+  return {fx:fx,by:by,cols:BINS,maxStack:118,side:side,order:order};
+}
+function layoutAxis(){
+  var fx=new Float32Array(N), by=new Float32Array(N), grp=new Int8Array(N);
+  var TAILN=100, body=N-TAILN, i, k;
+  for(i=0;i<body;i++){ fx[i]=((i%BINS)+0.5)/BINS; by[i]=Math.floor(i/BINS); grp[i]=0; }
+  for(i=body;i<N;i++){ k=i-body; fx[i]=(250+(k%2)+0.5)/BINS; by[i]=52+Math.floor(k/2); grp[i]=1; }
+  return {fx:fx,by:by,cols:BINS,maxStack:112,grp:grp};
+}
+var L_SWING=layoutSwing(), L_AXIS=layoutAxis();
+
+function val(u){ return Math.exp(6.2*u)-1; }
+function layoutTower(){
+  var fx=new Float32Array(N), by=new Float32Array(N), vMax=val(1), MS=100;
+  var c=L_SKEW.counts, hold=new Float64Array(N), i=0, b, k;
+  for(b=0;b<c.length;b++) for(k=0;k<c[b];k++) hold[i++]=val((b+0.5)/c.length);
+  var start=0;
+  for(b=0;b<BINS;b++){
+    var end=Math.round((b+1)*N/BINS), n=end-start, sum=0;
+    for(k=start;k<end;k++) sum+=hold[k];
+    var h=(sum/n)/vMax*MS;
+    for(k=0;k<n;k++){ fx[start+k]=(b+0.5)/BINS; by[start+k]=(k+0.5)/n*h; }
+    start=end;
+  }
+  return {fx:fx,by:by,cols:BINS,maxStack:MS};
+}
+var L_TOWER=layoutTower();
+
+/* national accounts: a rank-size fit over the real headline figures */
+function gdpAt(rank){ return GDP1*Math.pow(rank,-ALPHA); }
+function rankOf(gdp){ return Math.pow(GDP1/gdp,1/ALPHA); }
+var MEAN_GDP=WORLD/ECON, MEAN_RANK=rankOf(MEAN_GDP), MED_GDP=gdpAt(Math.round(ECON/2));
+var BELOW_MEAN=(ECON-MEAN_RANK)/ECON;
+function layoutRank(){
+  var fx=new Float32Array(N), by=new Float32Array(N), MS=100, vMax=gdpAt(1), start=0, b, k;
+  for(b=0;b<ECON;b++){
+    var h=gdpAt(ECON-b)/vMax*MS, end=Math.round((b+1)*N/ECON), n=end-start;
+    for(k=0;k<n;k++){ fx[start+k]=(b+0.5)/ECON; by[start+k]=(k+0.5)/n*h; }
+    start=end;
+  }
+  return {fx:fx,by:by,cols:ECON,maxStack:MS,rank:true};
+}
+var L_RANK=layoutRank();
+
+/* the circulation: a wide cool inflow funnelling into a narrow hot outflow */
+function flowY(u,v){ return (34+30*Math.pow(u,1.7)) + v*(32*Math.pow(1-u,0.85)+2.5); }
+function layoutFlow(){
+  var fx=new Float32Array(N), by=new Float32Array(N), lat=new Float32Array(N), i, u;
+  for(i=0;i<N;i++){
+    u=(i+0.5)/N; fx[i]=u;
+    lat[i]=((((i*2654435761)>>>0)%2001)/1000)-1;
+    by[i]=flowY(u,lat[i]);
+  }
+  return {fx:fx,by:by,cols:220,maxStack:100,lat:lat,flow:true};
+}
+var L_FLOW=layoutFlow();
+
+function stats(L){
+  if(!L.counts) return null;
+  var c=L.counts, B=c.length, i, v, tot=0;
+  for(i=0;i<B;i++){ v=val((i+0.5)/B); tot+=c[i]*v; }
+  var want=Math.round(N*0.01), got=0, top=0;
+  for(i=B-1;i>=0&&got<want;i--){ var take=Math.min(c[i],want-got); top+=take*val((i+0.5)/B); got+=take; }
+  var cum=0, medBin=0; for(i=0;i<B;i++){ cum+=c[i]; if(cum>=N/2){ medBin=i; break; } }
+  return { top1:top/tot, median:(medBin+0.5)/B, mean:Math.min(1,Math.max(0,Math.log(1+tot/N)/6.2)) };
+}
+var S_BELL=stats(L_BELL), S_SKEW=stats(L_SKEW);
+var S_RANK={ median:(ECON-Math.round(ECON/2)+0.5)/ECON, mean:(ECON-MEAN_RANK+0.5)/ECON, top1:0 };
+
+/* ------------------------------------------------------------- acts */
+var ACTS=[
+ {id:"overture", L:L_FLAT,  shape:"FLAT",         root:110.00, cut:420,  iK:150},
+ {id:"bell",     L:L_BELL,  shape:"NORMAL",       root:146.83, cut:900,  iK:5, st:S_BELL},
+ {id:"skew",     L:L_SKEW,  shape:"RIGHT-SKEWED", root:110.00, cut:520,  iK:5, st:S_SKEW},
+ {id:"data",     L:L_RANK,  shape:"NATIONAL",     root:130.81, cut:760,  iK:5, rank:1, st:S_RANK,
+                 yLab:"RANK-SIZE FIT  α ≈ 1.12  (a fit, not a measurement)"},
+ {id:"flow",     L:L_FLOW,  shape:"CIRCULATION",  root:98.00,  cut:1200, iK:5, flow:1,
+                 yLab:"COLOUR  POSITION ALONG THE FLOW"},
+ {id:"capture",  L:L_TOWER, shape:"HOLDINGS",     root:73.42,  cut:300,  iK:5, st:S_SKEW, persp:1, pulse:1, cx:0.63,
+                 yLab:"Y-AXIS  WHAT EACH PERCENTILE HOLDS"},
+ {id:"swing",    L:L_SWING, shape:"TWO HALVES",   root:98.00,  cut:620,  iK:4, swing:1, base:0.80},
+ {id:"axis",     L:L_AXIS,  shape:"THREE AXES",   root:87.31,  cut:380,  iK:4, axis:1},
+ {id:"coda",     L:L_FLAT,  shape:"FLAT",         root:110.00, cut:760,  iK:150, ghost:1}
+];
+
+ACTS[3].hud1="~"+ECON+" ECONOMIES   WORLD OUTPUT $"+WORLD.toFixed(2)+" TN";
+ACTS[3].hud3="MEAN ECONOMY $"+Math.round(MEAN_GDP*1000)+" BN   "+Math.round(BELOW_MEAN*100)+"% FALL BELOW IT";
+ACTS[4].hud1="WORLD MERCHANDISE EXPORTS  $"+EXPORTS.toFixed(2)+" TN";
+ACTS[4].hud3="TOP 3 EXPORTERS MOVE "+Math.round((3.6+2.07+1.68)/EXPORTS*100)+"% OF IT";
+
+/* ------------------------------------------------------------ state */
+var ST={ ver:"reimagined", act:0, sound:true, voice:true, insp:false, started:false };
+function load(){
+  try{
+    var v=localStorage.getItem("acid.ver"); if(v==="reimagined"||v==="faithful") ST.ver=v;
+    var sd=localStorage.getItem("acid.snd"); if(sd!==null) ST.sound=(sd==="1");
+    var vx=localStorage.getItem("acid.vox"); if(vx!==null) ST.voice=(vx==="1");
+  }catch(e){}
+  var h=(location.hash||"").replace("#","");
+  for(var i=0;i<ACTS.length;i++) if(ACTS[i].id===h) ST.act=i;
+}
+function save(){ try{ localStorage.setItem("acid.ver",ST.ver); localStorage.setItem("acid.snd",ST.sound?"1":"0"); localStorage.setItem("acid.vox",ST.voice?"1":"0"); }catch(e){} }
+
+/* ------------------------------------------------------------- audio */
+var AC=null, mas, filt, pan, lfo, lfoG, oscs=[], pulseT=null, noiseBuf=null;
+function audioInit(){
+  if(AC) return;
+  var Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return;
+  AC=new Ctx();
+  mas=AC.createGain(); mas.gain.value=0;
+  var comp=AC.createDynamicsCompressor(); comp.threshold.value=-18; comp.ratio.value=6;
+  mas.connect(comp); comp.connect(AC.destination);
+  filt=AC.createBiquadFilter(); filt.type="lowpass"; filt.frequency.value=500; filt.Q.value=1.6;
+  pan=AC.createStereoPanner();
+  var dg=AC.createGain(); dg.gain.value=0.22;
+  filt.connect(pan); pan.connect(dg); dg.connect(mas);
+  var mult=[1,1.2,1.5,2.0], gains=[0.5,0.32,0.26,0.14];
+  for(var i=0;i<4;i++){
+    var o=AC.createOscillator(); o.type=i===0?"sawtooth":"triangle"; o.frequency.value=110*mult[i];
+    o.detune.value=(i-1.5)*7;
+    var g=AC.createGain(); g.gain.value=gains[i];
+    o.connect(g); g.connect(filt); o.start(); oscs.push({o:o,g:g,m:mult[i]});
+  }
+  lfo=AC.createOscillator(); lfo.frequency.value=0.22; lfoG=AC.createGain(); lfoG.gain.value=0;
+  lfo.connect(lfoG); lfoG.connect(pan.pan); lfo.start();
+  var len=Math.floor(AC.sampleRate*1.2); noiseBuf=AC.createBuffer(1,len,AC.sampleRate);
+  var d=noiseBuf.getChannelData(0); for(var j=0;j<len;j++) d[j]=(Math.random()*2-1)*(1-j/len);
+}
+function audioOn(on){
+  if(on){ audioInit(); if(!AC) return; if(AC.state==="suspended") AC.resume();
+    mas.gain.cancelScheduledValues(AC.currentTime);
+    mas.gain.setTargetAtTime(0.5, AC.currentTime, 1.2);
+  } else if(AC){ mas.gain.setTargetAtTime(0, AC.currentTime, 0.5); stopPulse(); }
+}
+function audioAct(a){
+  if(!AC||!ST.sound) return;
+  var t=AC.currentTime;
+  for(var i=0;i<oscs.length;i++) oscs[i].o.frequency.setTargetAtTime(a.root*oscs[i].m, t, 0.9);
+  filt.frequency.setTargetAtTime(a.cut, t, 1.1);
+  lfoG.gain.setTargetAtTime(a.swing?0.85:(a.flow?0.5:0), t, 0.8);
+  sweep(); a.pulse?startPulse():stopPulse();
+}
+function sweep(){
+  if(!AC||!ST.sound||!noiseBuf) return;
+  var s=AC.createBufferSource(); s.buffer=noiseBuf;
+  var bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.Q.value=3.5;
+  bp.frequency.setValueAtTime(260,AC.currentTime);
+  bp.frequency.exponentialRampToValueAtTime(2600,AC.currentTime+1.1);
+  var g=AC.createGain(); g.gain.setValueAtTime(0.0001,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.11,AC.currentTime+0.12);
+  g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+1.15);
+  s.connect(bp); bp.connect(g); g.connect(mas); s.start();
+}
+function blip(f){
+  if(!AC||!ST.sound) return;
+  var o=AC.createOscillator(), g=AC.createGain();
+  o.type="sine"; o.frequency.value=f||880;
+  g.gain.setValueAtTime(0.0001,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.07,AC.currentTime+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.22);
+  o.connect(g); g.connect(mas); o.start(); o.stop(AC.currentTime+0.25);
+}
+function thump(){
+  if(!AC||!ST.sound) return;
+  var o=AC.createOscillator(), g=AC.createGain();
+  o.type="sine"; o.frequency.setValueAtTime(64,AC.currentTime);
+  o.frequency.exponentialRampToValueAtTime(34,AC.currentTime+0.4);
+  g.gain.setValueAtTime(0.0001,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.26,AC.currentTime+0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.55);
+  o.connect(g); g.connect(mas); o.start(); o.stop(AC.currentTime+0.6);
+}
+/* the sound of a part taking a hit it will keep */
+function strike(){
+  if(!AC||!ST.sound||!noiseBuf) return;
+  var s=AC.createBufferSource(); s.buffer=noiseBuf;
+  var hp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=1600;
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0.0001,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.16,AC.currentTime+0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.35);
+  s.connect(hp); hp.connect(g); g.connect(mas); s.start();
+  var o=AC.createOscillator(), g2=AC.createGain();
+  o.type="triangle"; o.frequency.setValueAtTime(190,AC.currentTime);
+  o.frequency.exponentialRampToValueAtTime(70,AC.currentTime+0.3);
+  g2.gain.setValueAtTime(0.0001,AC.currentTime);
+  g2.gain.exponentialRampToValueAtTime(0.18,AC.currentTime+0.01);
+  g2.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.42);
+  o.connect(g2); g2.connect(mas); o.start(); o.stop(AC.currentTime+0.45);
+}
+function startPulse(){ if(pulseT||REDUCED) return; thump(); pulseT=setInterval(thump,980); }
+function stopPulse(){ if(pulseT){ clearInterval(pulseT); pulseT=null; } }
+
+/* ------------------------------------------------------------ speech */
+var voice=null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return null;
+  var vs=speechSynthesis.getVoices()||[], pref=["Daniel","Serena","Google UK English Female","Google UK English Male","Samantha","Karen","Google US English"], i,j;
+  for(i=0;i<pref.length;i++) for(j=0;j<vs.length;j++) if(vs[j].name.indexOf(pref[i])>=0) return vs[j];
+  for(j=0;j<vs.length;j++) if((vs[j].lang||"").toLowerCase().indexOf("en")===0) return vs[j];
+  return vs[0]||null;
+}
+try{ if("speechSynthesis" in window){ speechSynthesis.onvoiceschanged=function(){ voice=pickVoice(); }; voice=pickVoice(); } }catch(e){}
+var sTok=0, spkT=null;
+function plateOf(i){ var el=acts[i]; return el?el.querySelector(".plate"):null; }
+function unmark(){
+  for(var i=0;i<acts.length;i++){
+    var pl=plateOf(i); if(!pl) continue;
+    pl.removeAttribute("data-reading");
+    var ps=pl.querySelectorAll("p.now");
+    for(var k=0;k<ps.length;k++) ps[k].classList.remove("now");
+  }
+}
+function sentences(t){
+  var out=[], buf="", i, c;
+  for(i=0;i<t.length;i++){
+    c=t.charAt(i); buf+=c;
+    if((c==="."||c==="!"||c==="?")&&(i+1>=t.length||/\s/.test(t.charAt(i+1)))&&buf.trim().length>2){ out.push(buf.trim()); buf=""; }
+  }
+  if(buf.trim().length) out.push(buf.trim());
+  return out;
+}
+function speakSoon(i,ms){
+  clearTimeout(spkT);
+  spkT=setTimeout(function(){ if(ST.act===i&&stageOn&&ST.voice&&unlocked) speakAct(i); },ms||280);
+}
+function speakAct(i){
+  hush();
+  if(!ST.voice||!("speechSynthesis" in window)) return;
+  var pl=plateOf(i); if(!pl) return;
+  var ps=pl.querySelectorAll("p"); if(!ps.length) return;
+  var q=[], k, m, ss, txt;
+  for(k=0;k<ps.length;k++){
+    txt=(ps[k].textContent||"").replace(/\s+/g," ").trim();
+    ss=sentences(txt);
+    for(m=0;m<ss.length;m++) q.push({p:k,t:ss[m]});
+  }
+  if(!q.length) return;
+  var tok=++sTok, n=0, wd=null;
+  pl.setAttribute("data-reading","1");
+  function mark(pi){ for(var z=0;z<ps.length;z++) ps[z].classList.toggle("now",z===pi); }
+  function step(){
+    if(tok!==sTok) return;
+    if(n>=q.length){ pl.removeAttribute("data-reading"); unmark(); return; }
+    var it=q[n], done=false;
+    mark(it.p);
+    var u=new SpeechSynthesisUtterance(it.t);
+    u.rate=0.94; u.pitch=0.92; if(!voice) voice=pickVoice(); if(voice) u.voice=voice;
+    function adv(){ if(done||tok!==sTok) return; done=true; clearTimeout(wd); n++; step(); }
+    u.onend=adv; u.onerror=adv;
+    u.onstart=function(){ if(tok===sTok) mark(it.p); };
+    wd=setTimeout(adv, 2600+it.t.length*95);
+    setTimeout(function(){ if(tok!==sTok) return; try{ speechSynthesis.speak(u); }catch(e){ adv(); } },60);
+  }
+  step();
+}
+function hush(){ sTok++; clearTimeout(spkT); spkT=null; try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){} unmark(); }
+
+/* ------------------------------------------------------------ canvas */
+var cv=document.getElementById("cv"), ctx=cv.getContext("2d"), cw=0, ch=0, dpr=1;
+var CUR={fx:new Float32Array(N), by:new Float32Array(N)}, FROM={fx:new Float32Array(N), by:new Float32Array(N)};
+var cam={k:1, kT:1, cx:0.5, cxT:0.5, py:0, pyT:0, insp:0, inspT:0, dolly:0};
+var morph={from:0, to:0, t0:0, dur:2400, run:false};
+var C={};
+function readColors(){
+  var cs=getComputedStyle(document.documentElement);
+  function g(n){ return cs.getPropertyValue(n).trim()||"#888"; }
+  C.a=g("--a"); C.b=g("--b"); C.c=g("--c"); C.fg=g("--fg"); C.dim=g("--dim"); C.bg=g("--bg2"); C.rule=g("--rule");
+  C.ramp=[]; for(var i=0;i<10;i++) C.ramp.push(mix(C.a,C.b,i/9));
+  C.half=[C.a, mix(C.a,C.fg,0.72)];
+}
+function hex(c){
+  c=c.trim();
+  if(c.charAt(0)==="#"){ if(c.length===4) return [parseInt(c[1]+c[1],16),parseInt(c[2]+c[2],16),parseInt(c[3]+c[3],16)];
+    return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]; }
+  var m=c.match(/(\d+(\.\d+)?)/g); return m?[+m[0],+m[1],+m[2]]:[136,136,136];
+}
+function mix(x,y,t){ var p=hex(x),q=hex(y); return "rgb("+Math.round(p[0]+(q[0]-p[0])*t)+","+Math.round(p[1]+(q[1]-p[1])*t)+","+Math.round(p[2]+(q[2]-p[2])*t)+")"; }
+function rgba(c,a){ var p=hex(c); return "rgba("+p[0]+","+p[1]+","+p[2]+","+a+")"; }
+function resize(){
+  var r=cv.getBoundingClientRect();
+  cw=Math.max(240,Math.round(r.width)); ch=Math.max(360,Math.round(r.height));
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(cw*dpr); cv.height=Math.round(ch*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+var plateRight=0;
+function measurePlate(){
+  try{ var el=plateOf(Math.max(0,ST.act)); plateRight=el?el.getBoundingClientRect().right:0; }catch(e){ plateRight=0; }
+}
+function rectOf(){
+  var wide=cw>=900, x=wide?Math.max(Math.min(plateRight+28,cw*0.56),cw*0.30):14, y=62;
+  return { x:x, y:y, w:cw-x-(wide?74:46), h:wide?(ch-y-74):Math.max(160,ch*0.355) };
+}
+function ease(t){ return t<0?0:t>1?1:(t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2); }
+function cl(t){ return t<0?0:t>1?1:t; }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function lerpT(a,b,c,f){ return a+(b-a)*(1-Math.pow(1-c,f)); }
+function snapFrom(){ FROM.fx.set(CUR.fx); FROM.by.set(CUR.by); }
+function phOf(a,r,K){ return a.L.flat ? Math.max(2.6, (r.w/N)*K*1.5) : 0.70*r.h/a.L.maxStack; }
+function baseF(a){ return a.base!=null?a.base:(a.L.flat?0.62:1); }
+
+function drawPerson(x,y,w,h){
+  var m=w<h?w:h, f=m<=3.2?0:(m>=4.8?1:(m-3.2)/1.6), ga=0;
+  if(f===0){ ctx.fillRect(x-w*0.5, y-h, Math.max(0.55,w*0.92), Math.max(0.5,h)); return; }
+  if(f<1){
+    ga=ctx.globalAlpha; ctx.globalAlpha=ga*(1-f);
+    ctx.fillRect(x-w*0.5, y-h, Math.max(0.55,w*0.92), Math.max(0.5,h));
+    ctx.globalAlpha=ga*f;
+  }
+  var hd=Math.min(w*0.44,h*0.30), bw=w*0.56;
+  ctx.beginPath(); ctx.arc(x, y-h+hd*0.95, hd*0.92, 0, 6.2832); ctx.fill();
+  ctx.fillRect(x-bw*0.5, y-h+hd*1.85, bw, h-hd*1.85);
+  ctx.fillRect(x-w*0.47, y-h+hd*2.1, w*0.94, Math.max(0.9,h*0.06));
+  if(f<1) ctx.globalAlpha=ga;
+}
+function label(txt,x,y,col,size,align){
+  ctx.font='500 '+(size||10.5)+'px "IBM Plex Mono",ui-monospace,monospace';
+  ctx.fillStyle=col||C.dim; ctx.textAlign=align||"left"; ctx.textBaseline="alphabetic";
+  ctx.fillText(txt,x,y); ctx.textAlign="left";
+}
+function plate(txt,x,y,col,al){
+  al=(al==null)?1:cl(al); if(al<=0.01) return;
+  ctx.font='500 10px "IBM Plex Mono",ui-monospace,monospace';
+  var w=ctx.measureText(txt).width+14;
+  ctx.fillStyle=rgba(C.bg,0.86*al); ctx.fillRect(x-w/2,y-13,w,17);
+  ctx.strokeStyle=rgba(col,0.55*al); ctx.lineWidth=1; ctx.strokeRect(x-w/2,y-13,w,17);
+  label(txt,x,y-1,rgba(col,al),10,"center");
+}
+
+var now=0, lastTs=0, visible=true, stageOn=false;
+var hcv=document.getElementById("hcv"), hctx=hcv?hcv.getContext("2d"):null;
+var hw=0, hh=0, heroOn=true, pits=null, etch=[], lastEtch=0;
+function hresize(){
+  if(!hctx) return;
+  var r=hcv.getBoundingClientRect();
+  hw=Math.max(200,Math.round(r.width)); hh=Math.max(160,Math.round(r.height));
+  hcv.width=Math.round(hw*dpr); hcv.height=Math.round(hh*dpr);
+  hctx.setTransform(dpr,0,0,dpr,0,0); pits=null;
+}
+function drawHero(){
+  if(!hctx||hw<10||!C.a) return;
+  if(!pits){ pits=[]; for(var z=0;z<150;z++) pits.push([Math.random()*hw,Math.random()*hh,0.4+Math.random()*1.7,0.02+Math.random()*0.05]); }
+  hctx.clearRect(0,0,hw,hh);
+  var wide=hw>=1024, i, p;
+  var cx=wide?hw-Math.min(215,hw*0.17):hw*0.80, cy=wide?hh*0.14:hh*0.045;
+  var len=wide?Math.min(hh*0.56,186):Math.min(hh*0.20,86);
+  var al=wide?1:0.55;
+  for(i=0;i<pits.length;i++){ p=pits[i];
+    hctx.fillStyle=rgba(C.a,p[3]*al); hctx.beginPath(); hctx.arc(p[0],p[1],p[2],0,6.2832); hctx.fill(); }
+  var amp=0.44, sw=REDUCED?0.6:Math.sin(now/1700), ang=amp*sw;
+  /* the mounting nobody is taught to ask about */
+  hctx.strokeStyle=rgba(C.fg,0.34*al); hctx.lineWidth=1;
+  hctx.beginPath(); hctx.moveTo(cx-30,cy-9); hctx.lineTo(cx+30,cy-9); hctx.stroke();
+  hctx.beginPath();
+  for(i=-3;i<=3;i++){ hctx.moveTo(cx+i*9,cy-9); hctx.lineTo(cx+i*9-6,cy-16); }
+  hctx.stroke();
+  hctx.font='500 9px "IBM Plex Mono",ui-monospace,monospace'; hctx.textAlign="center";
+  if(wide){ hctx.fillStyle=rgba(C.dim,0.95*al); hctx.fillText("THE MOUNTING",cx,cy-23); }
+  /* the arc it is allowed */
+  hctx.setLineDash([2,5]); hctx.strokeStyle=rgba(C.fg,0.17*al); hctx.lineWidth=1;
+  hctx.beginPath(); hctx.arc(cx,cy,len,Math.PI/2-amp,Math.PI/2+amp); hctx.stroke();
+  hctx.setLineDash([]);
+  /* the two constraints at the ends of the arc */
+  var ends=[-amp,amp], cols=[C.c,C.b], nm=["INSTITUTION","CAPITAL"];
+  for(i=0;wide&&i<2;i++){
+    var ea=ends[i], ex=cx+Math.sin(ea)*(len+9), ey=cy+Math.cos(ea)*(len+9);
+    var tx=Math.cos(ea), ty=-Math.sin(ea);
+    hctx.strokeStyle=rgba(cols[i],0.6*al); hctx.lineWidth=1.6;
+    hctx.beginPath(); hctx.moveTo(ex-tx*15,ey-ty*15); hctx.lineTo(ex+tx*15,ey+ty*15); hctx.stroke();
+    hctx.textAlign=i?"left":"right";
+    hctx.fillStyle=rgba(cols[i],0.85*al);
+    hctx.fillText(nm[i],ex+(i?12:-12),ey+14);
+  }
+  if(wide&&!REDUCED&&Math.abs(sw)>0.984&&now-lastEtch>1400){
+    lastEtch=now; etch.push({s:sw>0?1:0,r:Math.random(),q:Math.random()});
+    if(etch.length>12) etch.shift();
+  }
+  for(i=0;wide&&i<etch.length;i++){
+    var e=etch[i], ea2=e.s?amp:-amp;
+    var exx=cx+Math.sin(ea2)*(len+9), eyy=cy+Math.cos(ea2)*(len+9);
+    hctx.strokeStyle=rgba(e.s?C.b:C.c,0.30*al); hctx.lineWidth=1;
+    hctx.beginPath();
+    hctx.moveTo(exx+(e.r-0.5)*22, eyy+(e.q-0.5)*22);
+    hctx.lineTo(exx+(e.r-0.5)*22+(e.q-0.5)*13, eyy+(e.q-0.5)*22+(e.r-0.5)*13);
+    hctx.stroke();
+  }
+  /* the rod, and the bob that got heavier */
+  var bx=cx+Math.sin(ang)*len, by=cy+Math.cos(ang)*len;
+  hctx.strokeStyle=rgba(C.fg,0.45*al); hctx.lineWidth=1;
+  hctx.beginPath(); hctx.moveTo(cx,cy); hctx.lineTo(bx,by); hctx.stroke();
+  hctx.fillStyle=rgba(C.fg,0.65*al); hctx.beginPath(); hctx.arc(cx,cy,2.6,0,6.2832); hctx.fill();
+  hctx.fillStyle=rgba(C.a,0.20*al); hctx.beginPath(); hctx.arc(bx,by,18,0,6.2832); hctx.fill();
+  hctx.fillStyle=rgba(C.b,0.92*al); hctx.beginPath(); hctx.arc(bx,by,8.5,0,6.2832); hctx.fill();
+  if(wide){
+    hctx.textAlign="center"; hctx.fillStyle=rgba(C.dim,0.9*al);
+    hctx.fillText("WHY DOES IT SWING?",cx,cy+len+42);
+  }
+  hctx.textAlign="left";
+}
+var vis={cols:BINS,ph:1,phF:0.002,persp:0,swg:0,axis:0,flow:0,base:1,flat:0,ghost:0,tick:0,med:0.5,mean:0.5};
+var fromV={cols:BINS,phF:0.002,persp:0,swg:0,axis:0,flow:0,base:1,flat:0,ghost:0,tick:0,med:0.5,mean:0.5};
+function snapV(){ fromV={cols:vis.cols,phF:vis.phF,persp:vis.persp,swg:vis.swg,axis:vis.axis,flow:vis.flow,base:vis.base,flat:vis.flat,ghost:vis.ghost,tick:vis.tick,med:vis.med,mean:vis.mean}; }
+var cracks=[], lastHit=0;
+
+function draw(dt){
+  var a=ACTS[morph.to]||ACTS[0], pa=ACTS[morph.from]||a, r=rectOf();
+  var t=morph.run?cl((now-morph.t0)/morph.dur):1, te=ease(t), ts=ease(cl((t-0.12)/0.88));
+  if(t>=1) morph.run=false;
+  var fr=(dt||16.7)/16.667;
+
+  cam.k=lerpT(cam.k,cam.kT,0.085,fr); cam.cx=lerpT(cam.cx,cam.cxT,0.045,fr);
+  cam.py=lerpT(cam.py,cam.pyT,0.12,fr); cam.insp=lerpT(cam.insp,cam.inspT,0.1,fr);
+  if(cam.dolly>0) cam.dolly=Math.max(0,cam.dolly-(REDUCED?1:(dt||16.7)/4400));
+  var dm=cam.dolly*cam.dolly*(3-2*cam.dolly);
+  var K=cam.k*(cam.dolly>0?Math.pow(ACTS[0].iK,dm):1);
+
+  vis.cols=Math.exp(lerp(Math.log(fromV.cols),Math.log(a.L.cols),te));
+  var phA=Math.max(0.05,fromV.phF*r.h), phB=Math.max(0.05,phOf(a,r,K));
+  vis.ph=1/lerp(1/phA,1/phB,ts); vis.phF=vis.ph/r.h;
+  vis.persp=lerp(fromV.persp,a.persp?1:0,te);
+  vis.swg=lerp(fromV.swg,a.swing?1:0,te);
+  vis.axis=lerp(fromV.axis,a.axis?1:0,te);
+  vis.flow=lerp(fromV.flow,a.flow?1:0,te);
+  vis.base=lerp(fromV.base,baseF(a),te);
+  vis.flat=lerp(fromV.flat,a.L.flat?1:0,te);
+  vis.ghost=lerp(fromV.ghost,a.ghost?1:0,te);
+  var ast=a.st||{median:fromV.med,mean:fromV.mean};
+  vis.tick=lerp(fromV.tick,a.st?1:0,te);
+  vis.med=lerp(fromV.med,ast.median,te);
+  vis.mean=lerp(fromV.mean,ast.mean,te);
+  var cols=vis.cols, pw=r.w/cols, ph=vis.ph;
+  var pwS=pw*K, phS=lerp(ph, pwS*1.5, cam.insp);
+  var baseY=r.y+r.h*vis.base+cam.py, cxU=cam.cx*cols;
+
+  ctx.clearRect(0,0,cw,ch);
+  ctx.strokeStyle=rgba(C.fg,0.18); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(r.x,baseY+0.5); ctx.lineTo(r.x+r.w,baseY+0.5); ctx.stroke();
+  if(vis.ghost>0.01) ghost(r,baseY,vis.ghost);
+
+  var P=vis.persp, vpx=r.x+r.w*0.08, hor=r.y+r.h*0.30;
+  var osc=vis.swg>0.01?(REDUCED?0.65:Math.sin(now/760))*vis.swg:0;
+  if(vis.swg>0.8&&!REDUCED){
+    var ox=Math.sin(now/760);
+    if(Math.abs(ox)>0.986&&now-lastHit>1100){
+      lastHit=now; cracks.push({s:ox>0?0:1,t:now,r1:Math.random(),r2:Math.random()});
+      if(cracks.length>10) cracks.shift();
+      strike();
+    }
+  }
+
+  var swm=cl(vis.swg), axm=cl(vis.axis), fwm=cl(vis.flow), fam=Math.max(cl(vis.flat),axm), CB=[], cbi;
+  for(cbi=0;cbi<10;cbi++) CB[cbi]=fam>0.004?mix(C.ramp[cbi],C.a,fam):C.ramp[cbi];
+  CB[10]=mix(C.ramp[9],C.b,Math.max(swm,axm));
+  CB[11]=mix(C.ramp[2],C.half[0],swm);
+  CB[12]=mix(C.ramp[6],C.half[1],swm);
+
+  var band=-1, i, oi, fxv, byv, bx, sx, sy, w, h, s, d, fade;
+  var sideA=(vis.swg>0.01?L_SWING.side:null), grpA=(vis.axis>0.01?L_AXIS.grp:null);
+  var order=(vis.swg>0.55?L_SWING.order:null);
+  var oscA=osc*(a.swing?1:(1-te));
+  var drift=fwm>0.004?(now*0.000055):0, lat=L_FLOW.lat;
+  var mix0=t<1, Lf=a.L;
+  for(oi=0;oi<N;oi++){
+    i=order?order[oi]:oi;
+    if(mix0){ var ti=ease(cl((t-(i/N)*0.30)/0.70));
+      fxv=FROM.fx[i]+(Lf.fx[i]-FROM.fx[i])*ti; byv=FROM.by[i]+(Lf.by[i]-FROM.by[i])*ti; }
+    else { fxv=Lf.fx[i]; byv=Lf.by[i]; }
+    CUR.fx[i]=fxv; CUR.by[i]=byv;
+    fade=1;
+    if(fwm>0.004){
+      var uu=fxv+drift; uu-=Math.floor(uu);
+      fxv=lerp(fxv,uu,fwm); byv=lerp(byv,flowY(uu,lat[i]),fwm);
+      var e1=uu/0.05, e2=(1-uu)/0.05;
+      fade=Math.min(1,Math.min(e1,e2));
+      if(fade<0) fade=0;
+      fade=1-(1-fade)*fwm;
+    }
+    if(oscA&&sideA){ byv+= sideA[i]===0? oscA*26 : (sideA[i]===1? -oscA*26 : 0); }
+    bx=fxv*cols;
+    sx=r.x+r.w*0.5+(bx-cxU)*pwS;
+    sy=baseY-byv*phS;
+    w=pwS*fade; h=phS*fade;
+    if(P>0){ d=1-fxv; s=1+((1/(1+d*6.2))-1)*P;
+      sx=vpx+(sx-vpx)*s; sy=hor+(sy-hor)*s; w*=s; h*=s; }
+    if(sx<r.x-6||sx>r.x+r.w+6||sy<-40||sy>ch+40) continue;
+    var nb;
+    if(sideA&&swm>0.01) nb= sideA[i]===2? 10 : 11+sideA[i];
+    else if(grpA&&axm>0.01&&grpA[i]===1) nb=10;
+    else nb=Math.min(9,(fxv*10)|0);
+    if(nb!==band){ band=nb; ctx.fillStyle=CB[nb]; }
+    drawPerson(sx,sy,w,Math.max(0.6,h));
+  }
+  overlay(a,pa,r,baseY,t,te,P,pw,phS,K,cols);
+}
+function ghost(r,baseY,amt){
+  if(amt<=0.01) return;
+  var c=L_SKEW.counts, B=c.length, ph=0.80*(baseY-r.y)/L_SKEW.maxStack, i;
+  ctx.beginPath(); ctx.moveTo(r.x,baseY);
+  for(i=0;i<B;i++) ctx.lineTo(r.x+(i+0.5)/B*r.w, baseY-c[i]*ph);
+  ctx.lineTo(r.x+r.w,baseY); ctx.closePath();
+  ctx.fillStyle=rgba(C.b,0.09*amt); ctx.fill();
+  ctx.strokeStyle=rgba(C.b,0.3*amt); ctx.lineWidth=1; ctx.stroke();
+  label("THE SHAPE IT PERMITS",r.x+r.w*0.13,baseY-(baseY-r.y)*0.52,rgba(C.b,0.55*amt),10);
+}
+function infinity(x,y,s,col,al){
+  if(al<=0.01) return;
+  ctx.strokeStyle=rgba(col,al); ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(x,y);
+  ctx.bezierCurveTo(x+s*0.6,y-s*0.75, x+s*1.7,y-s*0.75, x+s*1.7,y);
+  ctx.bezierCurveTo(x+s*1.7,y+s*0.75, x+s*0.6,y+s*0.75, x,y);
+  ctx.bezierCurveTo(x-s*0.6,y-s*0.75, x-s*1.7,y-s*0.75, x-s*1.7,y);
+  ctx.bezierCurveTo(x-s*1.7,y+s*0.75, x-s*0.6,y+s*0.75, x,y);
+  ctx.stroke();
+}
+function drawCrack(x,y,dir,seed1,seed2,col,al){
+  if(al<=0.01) return;
+  ctx.strokeStyle=rgba(col,al); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(x,y);
+  var px=x, py=y, k, len=7+seed1*5;
+  for(k=0;k<5;k++){
+    px+=(((seed2*(k+3))%1)-0.5)*16;
+    py+=dir*len;
+    ctx.lineTo(px,py);
+  }
+  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x,y);
+  ctx.lineTo(x+(seed1-0.5)*22, y+dir*(9+seed2*7));
+  ctx.stroke();
+}
+function overlay(a,pa,r,baseY,t,te,P,pw,ph,K,cols){
+  var hx=r.x+2, hy=r.y+4, L=12.5, iv=1-cl(cam.insp);
+  label(a.hud1||"POPULATION  10,000",hx,hy,C.dim,10.5); hy+=L;
+  label("SHAPE  "+(t<1?pa.shape+"  →  "+a.shape:a.shape),hx,hy,C.fg,10.5); hy+=L;
+  if(a.hud3) label(a.hud3,hx,hy,C.b,10.5);
+  else if(vis.flat>0.5) label("WIDTH  "+(r.w/N*K).toFixed(3)+" px per person",hx,hy,C.dim,10.5);
+  else if(a.st&&a.st.top1>0) label("TOP 1% OF THIS MODEL HOLDS  "+Math.round(a.st.top1*100)+"%",hx,hy,C.b,10.5);
+  if(a.yLab) label(a.yLab,hx,hy+L,C.dim,10.5);
+  else if(a.st&&a.st.top1>0&&vis.flat<0.5) label("Y-SCALE  1 px ≈ "+(1/ph).toFixed(1)+" people",hx,hy+L,C.dim,10.5);
+  hy=r.y+4+4*L;
+  if(cam.insp>0.03) label("INSPECT ×"+Math.round(K)+"  — drag to pan",hx,hy,rgba(C.a,cl((cam.insp-0.03)/0.3)),10.5);
+
+  /* median / mean */
+  if(vis.tick>0.01&&P<0.3){
+    var al=vis.tick*(1-P/0.3)*(1-cl(vis.swg+vis.axis));
+    var mx=r.x+r.w*0.5+(vis.med-cam.cx)*r.w*K, ax=r.x+r.w*0.5+(vis.mean-cam.cx)*r.w*K;
+    var ty1=Math.max(r.y+58,baseY-r.h*0.80), ty2=Math.max(r.y+44,baseY-r.h*0.86);
+    var tl=a.rank?["MEDIAN ECONOMY","MEAN ECONOMY"]:["MEDIAN","MEAN"];
+    ctx.setLineDash([3,3]); ctx.lineWidth=1;
+    ctx.strokeStyle=rgba(C.a,0.55*al); ctx.beginPath(); ctx.moveTo(mx,baseY); ctx.lineTo(mx,ty1); ctx.stroke();
+    ctx.strokeStyle=rgba(C.b,0.6*al); ctx.beginPath(); ctx.moveTo(ax,baseY); ctx.lineTo(ax,ty2); ctx.stroke();
+    ctx.setLineDash([]);
+    label(tl[0],mx+4,ty1+12,rgba(C.a,0.8*al),10);
+    label(tl[1],ax+4,ty2+12,rgba(C.b,0.85*al),10);
+  }
+  /* the national accounts */
+  if(a.rank&&te>0.3){
+    var al5=cl((te-0.3)/0.4)*iv;
+    plate("UNITED STATES  $29.18 TN",r.x+r.w*0.90,baseY-r.h*0.74,C.b,al5);
+    plate("CHINA  $18.74 TN",r.x+r.w*0.72,baseY-r.h*0.50,C.b,al5*0.9);
+    label("← the other 185",r.x+r.w*0.10,baseY-16,rgba(C.dim,0.9*al5),10);
+    label("$"+Math.round(MEAN_GDP*1000)+" BN is the average economy",r.x+r.w*0.30,baseY-r.h*0.30,rgba(C.b,0.85*al5),10);
+    label(Math.round(BELOW_MEAN*100)+"% of economies fall below it",r.x+r.w*0.30,baseY-r.h*0.30+13,rgba(C.dim,0.9*al5),10);
+  }
+  /* the circulation */
+  if(a.flow&&te>0.25){
+    var al6=cl((te-0.25)/0.4)*iv, cyL=baseY-ph*34, cyR=baseY-ph*64;
+    ctx.setLineDash([5,6]); ctx.lineDashOffset=-(now/18)%44; ctx.lineWidth=1;
+    ctx.strokeStyle=rgba(C.a,0.30*al6);
+    ctx.beginPath(); ctx.moveTo(r.x+2,cyL-ph*20); ctx.bezierCurveTo(r.x+r.w*0.45,cyL-ph*20,r.x+r.w*0.70,cyR,r.x+r.w*0.99,cyR); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(r.x+2,cyL+ph*20); ctx.bezierCurveTo(r.x+r.w*0.45,cyL+ph*20,r.x+r.w*0.70,cyR,r.x+r.w*0.99,cyR); ctx.stroke();
+    ctx.setLineDash([]);
+    plate("190 ECONOMIES IN",r.x+r.w*0.17,cyL-ph*26,C.a,al6);
+    plate("$24.43 TN EXPORTED",r.x+r.w*0.50,baseY-r.h*0.80,C.fg,al6);
+    plate("TOP 3 MOVE 30%",r.x+r.w*0.84,cyR-18,C.b,al6);
+    label("CHINA $3.6 TN · US $2.07 TN · GERMANY $1.68 TN",r.x+r.w*0.99,baseY-10,rgba(C.dim,0.85*al6),10,"right");
+  }
+  /* the capture */
+  if(vis.persp>0.25){
+    var al2=cl((vis.persp-0.25)/0.5)*iv, apex={x:r.x+r.w*0.80,y:baseY-r.h*0.62};
+    var nodes=[{n:"LABOUR",x:0.30},{n:"ECONOMY",x:0.52},{n:"MEDIA",x:0.74}];
+    var ny=Math.max(r.y+114,r.y+r.h*0.30), pol={x:r.x+r.w*0.52,y:ny-56}, i, nx;
+    ctx.lineWidth=1; ctx.setLineDash([4,5]); ctx.lineDashOffset=-(now/26)%40;
+    for(i=0;i<nodes.length;i++){ nx=r.x+r.w*nodes[i].x;
+      ctx.strokeStyle=rgba(C.b,0.45*al2);
+      ctx.beginPath(); ctx.moveTo(apex.x,apex.y); ctx.lineTo(nx,ny); ctx.stroke();
+      ctx.strokeStyle=rgba(C.c,0.42*al2);
+      ctx.beginPath(); ctx.moveTo(nx,ny-8); ctx.lineTo(pol.x,pol.y+6); ctx.stroke();
+    }
+    ctx.strokeStyle=rgba(C.c,0.34*al2);
+    ctx.beginPath(); ctx.moveTo(pol.x,pol.y+6); ctx.bezierCurveTo(r.x+r.w*0.06,r.y+30,r.x+r.w*0.02,baseY-30,r.x+r.w*0.14,baseY-4); ctx.stroke();
+    ctx.setLineDash([]);
+    for(i=0;i<nodes.length;i++) plate(nodes[i].n,r.x+r.w*nodes[i].x,ny,C.b,al2);
+    plate("POLICY",pol.x,pol.y+14,C.c,al2);
+    label("↑ the few",apex.x+8,apex.y-4,rgba(C.b,0.8*al2),10);
+    label("vanishing point",r.x+r.w*0.10+6,r.y+r.h*0.26-6,rgba(C.dim,0.7*al2),10);
+    var ix=r.x+r.w*0.955, iy=baseY-r.h*0.34;
+    infinity(ix,iy,7,C.b,0.85*al2);
+    label("ad infinitum",ix+12,iy+22,rgba(C.b,0.8*al2),10,"right");
+  }
+  /* the swing, and the walls it strikes */
+  if(vis.swg>0.3){
+    var al3=cl((vis.swg-0.3)/0.4)*iv, o=(REDUCED?0.65:Math.sin(now/760))*vis.swg;
+    var c1=r.x+r.w*(66/BINS), c2=r.x+r.w*(216/BINS), sp=r.x+r.w*(288.5/BINS);
+    var ceil=baseY-ph*80, flr=baseY+ph*29;
+    ctx.lineWidth=1.5; ctx.strokeStyle=rgba(C.b,0.45*al3);
+    ctx.beginPath(); ctx.moveTo(r.x,ceil); ctx.lineTo(r.x+r.w,ceil); ctx.stroke();
+    ctx.strokeStyle=rgba(C.c,0.45*al3);
+    ctx.beginPath(); ctx.moveTo(r.x,flr); ctx.lineTo(r.x+r.w,flr); ctx.stroke();
+    label("CAPITAL  ·  BOOM → RECESSION",r.x+6,ceil-6,rgba(C.b,0.8*al3),10);
+    label("INSTITUTION  ·  DISTRUST → CORRUPTION",r.x+6,flr+14,rgba(C.c,0.8*al3),10);
+    var ci;
+    for(ci=0;ci<cracks.length;ci++){
+      var ck=cracks[ci], age=cl((now-ck.t)/500), ca=(0.25+0.45*age)*al3;
+      if(ck.s===0) drawCrack(c1+(ck.r1-0.5)*90,ceil,1,ck.r1,ck.r2,C.b,ca);
+      else drawCrack(c2+(ck.r1-0.5)*90,flr,-1,ck.r1,ck.r2,C.c,ca);
+    }
+    ctx.lineWidth=1; ctx.strokeStyle=rgba(C.fg,0.22*al3);
+    ctx.beginPath(); ctx.moveTo(c1,baseY-ph*(26*o+26)); ctx.lineTo(c2,baseY-ph*(-26*o+26)); ctx.stroke();
+    plate("HALF ONE",c1,baseY-ph*(50+26*o)-8,C.a,al3);
+    plate("HALF TWO",c2,baseY-ph*(50-26*o)-8,C.fg,al3);
+    plate("TOP 1%",sp,baseY-ph*112,C.b,al3);
+    var dx=sp+8, dal="left";
+    if(dx+82>r.x+r.w){ dx=sp-8; dal="right"; }
+    label("does not move",dx,baseY-ph*14,rgba(C.b,0.7*al3),10,dal);
+    if(cracks.length) label("HAIRLINE CONTACTS  "+cracks.length,r.x+2,r.y+4+4*L,rgba(C.c,0.8*al3),10.5);
+  }
+  /* the three axes, and C's reach */
+  if(vis.axis>0.3){
+    var al4=cl((vis.axis-0.3)/0.4)*iv;
+    var A={x:r.x+r.w*0.26,y:baseY-ph*42}, B={x:r.x+r.w*0.838,y:baseY-ph*104}, Cn={x:r.x+r.w*0.54,y:r.y+r.h*0.20};
+    ctx.fillStyle=rgba(C.c,0.16*al4); ctx.strokeStyle=rgba(C.c,0.7*al4); ctx.lineWidth=1;
+    ctx.beginPath(); ctx.rect(Cn.x-48,Cn.y-20,96,40); ctx.fill(); ctx.stroke();
+    label("INSTITUTION",Cn.x,Cn.y+1,rgba(C.c,al4),10.5,"center");
+    label("stable · slow · inherited",Cn.x,Cn.y+14,rgba(C.dim,0.9*al4),9.5,"center");
+    var reach=["TREATY & BLOC","SANCTION","BASING","EXPORT CONTROL"], ri2;
+    for(ri2=0;ri2<reach.length;ri2++)
+      label(reach[ri2],Cn.x+56,Cn.y-16+ri2*13,rgba(C.c,0.65*al4),9.5);
+    var pul=0.5+0.5*Math.sin(now/420);
+    ctx.setLineDash([5,4]); ctx.lineDashOffset=-(now/22)%36;
+    ctx.strokeStyle=rgba(C.b,(0.3+0.45*pul)*al4); ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle=rgba(C.c,0.4*al4); ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(Cn.x-34,Cn.y+18); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(B.x,B.y); ctx.lineTo(Cn.x+38,Cn.y+18); ctx.stroke();
+    plate("A  ·  ONE VOTE EACH",A.x,A.y-6,C.a,al4);
+    plate("B  ·  CAPITAL",B.x,B.y-6,C.b,al4);
+    label("exploit ⇄ exploit",(A.x+B.x)/2,(A.y+B.y)/2-8,rgba(C.b,0.85*al4),10,"center");
+    label("reaches",((A.x+Cn.x)/2)-18,(A.y+Cn.y)/2,rgba(C.dim,0.9*al4),10);
+    label("reaches",((B.x+Cn.x)/2)+2,(B.y+Cn.y)/2,rgba(C.dim,0.9*al4),10);
+  }
+}
+function frame(ts){
+  ts=ts||0;
+  var dt=lastTs?Math.min(60,ts-lastTs):16.7; lastTs=ts; now=ts;
+  if(heroOn){ try{ drawHero(); }catch(e3){} }
+  if(visible){ try{ scanActs(); draw(dt); }catch(e){ if(!window.__acidErr){ window.__acidErr=String((e&&e.stack)||e); try{ console.error("draw",e); }catch(e2){} } } }
+  requestAnimationFrame(frame);
+}
+
+/* --------------------------------------------------------------- nav */
+var acts=document.getElementById("acts").children, rail=document.getElementById("rail");
+for(var ri=0;ri<ACTS.length;ri++){
+  (function(k){
+    var b=document.createElement("button");
+    b.className="dot"; b.type="button"; b.innerHTML="<i></i>";
+    b.setAttribute("aria-label","Act "+(k+1)); b.setAttribute("aria-current",k===0?"true":"false");
+    b.onclick=function(){ goAct(k); };
+    rail.appendChild(b);
+  })(ri);
+}
+/* an act changes only when its card is wholly inside the viewport,
+   with a 5% margin clear above and below it — in both directions. */
+function visFactor(el){
+  var rr=el.getBoundingClientRect(), H=window.innerHeight||ch, top=H*0.05, bot=H*0.95;
+  var hh=rr.height||1, den=Math.min(hh,bot-top);
+  if(den<=0) return 0;
+  return cl((Math.min(rr.bottom,bot)-Math.max(rr.top,top))/den);
+}
+function scanActs(){
+  var best=-1, i, pl, f, o;
+  for(i=0;i<acts.length;i++){
+    pl=plateOf(i); if(!pl) continue;
+    f=visFactor(pl);
+    o=0.14+0.86*f*f;
+    if(Math.abs((pl.__o||0)-o)>0.012){ pl.style.opacity=o.toFixed(3); pl.__o=o; }
+    if(f>=0.999) best=i;
+  }
+  if(jumpTo>=0){
+    if(best===jumpTo){ var j=jumpTo; jumpTo=-1; clearTimeout(jumpT); setAct(j); }
+    return;
+  }
+  if(best>=0&&best!==ST.act) setAct(best);
+}
+function setAct(i,opts){
+  i=Math.max(0,Math.min(ACTS.length-1,i));
+  var changed=i!==ST.act||(opts&&opts.force);
+  if(!changed) return;
+  hush();
+  snapFrom(); snapV();
+  morph.from=Math.max(0,ST.act); morph.to=i; morph.t0=now; morph.dur=REDUCED?500:(i===1?3000:2400); morph.run=true;
+  ST.act=i;
+  cam.kT=ST.insp?ACTS[i].iK:1; cam.cxT=ACTS[i].cx||0.5; cam.pyT=0;
+  if(i!==0&&cam.dolly>0){ cam.k*=Math.pow(ACTS[0].iK,cam.dolly*cam.dolly*(3-2*cam.dolly)); cam.dolly=0; }
+  if(i===0&&(opts&&opts.dolly)) cam.dolly=1;
+  if(i>0) document.getElementById("begin").hidden=true;
+  setTimeout(measurePlate,500);
+  for(var j=0;j<acts.length;j++) acts[j].setAttribute("data-live",j===i?"1":"0");
+  for(var d=0;d<rail.children.length;d++) rail.children[d].setAttribute("aria-current",d===i?"true":"false");
+  try{ history.replaceState(null,"","#"+ACTS[i].id); }catch(e){}
+  audioAct(ACTS[i]);
+  if(!opts||opts.speak!==false) speakSoon(i,280);
+}
+var jumpTo=-1, jumpT=0;
+function goAct(i){
+  i=Math.max(0,Math.min(ACTS.length-1,i));
+  var el=acts[i], top=window.pageYOffset+el.getBoundingClientRect().top+4;
+  if(Math.abs(i-ST.act)>1){ jumpTo=i; clearTimeout(jumpT); jumpT=setTimeout(function(){ if(jumpTo>=0) setAct(jumpTo); },2600); }
+  else { jumpTo=-1; clearTimeout(jumpT); }
+  window.scrollTo({top:top,behavior:REDUCED?"auto":"smooth"});
+  blip(660+i*30);
+}
+new IntersectionObserver(function(e){
+  var en=e[0];
+  visible=en.isIntersecting;
+  var was=stageOn; stageOn=en.isIntersecting&&en.intersectionRatio>0.4;
+  syncAudio();
+  if(stageOn){ try{ history.replaceState(null,"","#"+ACTS[ST.act].id); }catch(e2){} }
+  if(stageOn&&unlocked){
+    document.getElementById("begin").hidden=true;
+    if(!ST.started){ ST.started=true; if(!REDUCED&&ST.act===0) cam.dolly=1; }
+  }
+  if(stageOn&&!was&&unlocked&&ST.voice) speakSoon(ST.act,500);
+  if(!stageOn&&was) hush();
+},{threshold:[0,0.4,0.9]}).observe(document.getElementById("stage"));
+
+document.addEventListener("keydown",function(e){
+  if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if(e.key==="ArrowDown"||e.key==="ArrowRight"||e.key==="PageDown"){ if(inExp()){ e.preventDefault(); goAct(ST.act+1); } }
+  else if(e.key==="ArrowUp"||e.key==="ArrowLeft"||e.key==="PageUp"){ if(inExp()){ e.preventDefault(); goAct(ST.act-1); } }
+  else if((e.key==="r"||e.key==="R")&&!e.metaKey&&!e.ctrlKey&&inExp()){ replay(); }
+});
+function inExp(){ var r=document.getElementById("exp").getBoundingClientRect(); return r.top<ch*0.5&&r.bottom>ch*0.5; }
+function replay(){
+  var i=ST.act, j=Math.max(0,i-1), r=rectOf(), La=ACTS[j].L;
+  hush();
+  FROM.fx.set(La.fx); FROM.by.set(La.by);
+  fromV={cols:La.cols, phF:phOf(ACTS[j],r,1)/r.h, persp:ACTS[j].persp?1:0, swg:ACTS[j].swing?1:0,
+         axis:ACTS[j].axis?1:0, flow:ACTS[j].flow?1:0, base:baseF(ACTS[j]), flat:La.flat?1:0,
+         ghost:ACTS[j].ghost?1:0, tick:ACTS[j].st?1:0,
+         med:ACTS[j].st?ACTS[j].st.median:0.5, mean:ACTS[j].st?ACTS[j].st.mean:0.5};
+  morph.from=j; morph.to=i; morph.t0=now; morph.dur=REDUCED?500:2400; morph.run=true;
+  if(i===0&&!REDUCED) cam.dolly=1;
+  audioAct(ACTS[i]);
+  speakSoon(i,260);
+}
+
+/* ----------------------------------------------------------- version */
+var essayEl=document.getElementById("essay"), FA_ESSAY=essayEl.innerHTML;
+var FA_ACTS=[]; for(var fa=0;fa<acts.length;fa++){ var pq=plateOf(fa);
+  FA_ACTS.push({t:pq.querySelector("h2").innerHTML, b:(function(n){ var o="",c=n.querySelectorAll("p"); for(var q=0;q<c.length;q++)o+="<p>"+c[q].innerHTML+"</p>"; return o; })(pq)}); }
+var CODA={ faithful:"If only all could see the true nature of the machine &mdash; not the arc, but the mounting it is bolted to.",
+           reimagined:"The warranty covers the mechanism. It was never going to cover the outcome." };
+function applyVersion(v,speak){
+  ST.ver=v; document.documentElement.setAttribute("data-ver",v);
+  var btns=document.querySelectorAll("[data-vbtn]"), i;
+  for(i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-vbtn")===v?"true":"false");
+  essayEl.innerHTML = v==="faithful"? FA_ESSAY : RE_ESSAY;
+  document.getElementById("vtitle").innerHTML = v==="faithful"? "Version I &mdash; Faithful expansion" : "Version II &mdash; Reimagined: The Long Machine";
+  document.getElementById("pickNote").innerHTML = v==="faithful"? "The original text, extended &mdash; original lines marked." : "The same idea, told as a machine with three governors.";
+  document.getElementById("codaBig").innerHTML = CODA[v];
+  document.querySelector(".essay .legend").hidden = (v!=="faithful");
+  for(i=0;i<acts.length;i++){
+    var src = v==="faithful"? FA_ACTS[i] : RE_ACTS[i], pl=plateOf(i);
+    pl.querySelector("h2").innerHTML=src.t;
+    var ps=pl.querySelectorAll("p"); for(var q=ps.length-1;q>=0;q--) ps[q].parentNode.removeChild(ps[q]);
+    pl.insertAdjacentHTML("beforeend",src.b);
+  }
+  save();
+  if(speak){ blip(520); hush(); if(stageOn&&unlocked&&ST.voice) speakSoon(ST.act,140); }
+}
+var vb=document.querySelectorAll("[data-vbtn]");
+for(var vi=0;vi<vb.length;vi++) vb[vi].addEventListener("click",function(){ applyVersion(this.getAttribute("data-vbtn"),true); });
+
+/* ---------------------------------------------------------- controls */
+var sndB=document.getElementById("snd"), voxB=document.getElementById("vox"), inspB=document.getElementById("insp");
+sndB.onclick=function(){ ST.sound=!ST.sound; sndB.setAttribute("aria-pressed",ST.sound?"true":"false");
+  unlocked=true; syncAudio(); if(ST.sound){ audioAct(ACTS[ST.act]); } save(); };
+voxB.onclick=function(){ ST.voice=!ST.voice; voxB.setAttribute("aria-pressed",ST.voice?"true":"false");
+  unlocked=true; if(ST.voice&&stageOn) speakAct(ST.act); else hush(); save(); };
+inspB.onclick=function(){ ST.insp=!ST.insp; inspB.setAttribute("aria-pressed",ST.insp?"true":"false");
+  cam.inspT=ST.insp?1:0; cam.kT=ST.insp?ACTS[ST.act].iK:1; cam.cxT=ACTS[ST.act].cx||0.5; cam.pyT=0;
+  cv.style.touchAction=ST.insp?"none":"auto"; cv.style.pointerEvents=ST.insp?"auto":"none"; blip(ST.insp?980:420); };
+document.getElementById("prev").onclick=function(){ goAct(ST.act-1); };
+document.getElementById("next").onclick=function(){ goAct(ST.act+1); };
+document.getElementById("replay").onclick=function(){ replay(); };
+document.getElementById("go").onclick=function(){ start(); goAct(0); };
+document.getElementById("beginBtn").onclick=function(){ start(); };
+document.getElementById("marks").onclick=function(){
+  var on=document.body.getAttribute("data-marks")!=="off";
+  document.body.setAttribute("data-marks",on?"off":"on");
+  this.setAttribute("aria-pressed",on?"false":"true");
+};
+var unlocked=false;
+function syncAudio(){ audioOn(unlocked&&ST.sound&&stageOn); }
+function unlock(){
+  if(unlocked) return; unlocked=true;
+  audioInit(); syncAudio();
+  try{ if(AC&&AC.state==="suspended") AC.resume(); }catch(e){}
+  if(ST.sound) audioAct(ACTS[ST.act]);
+  if(ST.voice&&stageOn) speakSoon(ST.act,200);
+}
+["pointerdown","touchend","keydown","wheel"].forEach(function(ev){
+  window.addEventListener(ev,unlock,{passive:true,once:true});
+});
+function start(){
+  document.getElementById("begin").hidden=true;
+  unlock();
+  if(!ST.started){ ST.started=true; if(!REDUCED) cam.dolly=1; }
+  if(ST.voice&&stageOn) speakSoon(ST.act,220);
+}
+var drag=null;
+cv.addEventListener("pointerdown",function(e){ if(!ST.insp) return; drag={x:e.clientX,y:e.clientY,cx:cam.cxT,py:cam.pyT}; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove",function(e){
+  if(!drag) return; e.preventDefault();
+  var r=rectOf(), colsNow=ACTS[ST.act].L.cols, pwS=r.w/colsNow*cam.k;
+  cam.cxT=Math.max(0,Math.min(1,drag.cx-(e.clientX-drag.x)/(pwS*colsNow)));
+  cam.pyT=Math.max(0,Math.min(r.h*6,drag.py+(e.clientY-drag.y)));
+});
+window.addEventListener("pointerup",function(){ drag=null; });
+function handBack(){ if(jumpTo>=0){ jumpTo=-1; clearTimeout(jumpT); } }
+window.addEventListener("wheel",handBack,{passive:true});
+window.addEventListener("touchstart",handBack,{passive:true});
+window.addEventListener("hashchange",function(){
+  var h=(location.hash||"").replace("#",""), i;
+  for(i=0;i<ACTS.length;i++) if(ACTS[i].id===h&&i!==ST.act){ goAct(i); return; }
+});
+
+/* -------------------------------------------------------------- boot */
+try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
+load();
+applyVersion(ST.ver,false);
+sndB.setAttribute("aria-pressed",ST.sound?"true":"false");
+voxB.setAttribute("aria-pressed",ST.voice?"true":"false");
+document.body.setAttribute("data-marks","on");
+readColors(); resize(); hresize(); measurePlate();
+try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ resize(); measurePlate(); }); }catch(e){}
+(function(){ var r0=rectOf(), a0=ACTS[ST.act];
+  vis.cols=a0.L.cols; vis.ph=phOf(a0,r0,1); vis.phF=vis.ph/r0.h;
+  vis.persp=a0.persp?1:0; vis.swg=a0.swing?1:0; vis.axis=a0.axis?1:0; vis.flow=a0.flow?1:0;
+  vis.base=baseF(a0); vis.flat=a0.L.flat?1:0; vis.ghost=a0.ghost?1:0;
+  vis.tick=a0.st?1:0; vis.med=a0.st?a0.st.median:0.5; vis.mean=a0.st?a0.st.mean:0.5;
+  cam.cx=cam.cxT=a0.cx||0.5; })();
+for(var bi=0;bi<N;bi++){ CUR.fx[bi]=ACTS[ST.act].L.fx[bi]; CUR.by[bi]=ACTS[ST.act].L.by[bi]; }
+FROM.fx.set(CUR.fx); FROM.by.set(CUR.by);
+morph.from=ST.act; morph.to=ST.act; morph.run=false;
+for(var li=0;li<acts.length;li++) acts[li].setAttribute("data-live",li===ST.act?"1":"0");
+for(var di=0;di<rail.children.length;di++) rail.children[di].setAttribute("aria-current",di===ST.act?"true":"false");
+snapV();
+window.addEventListener("resize",function(){ resize(); hresize(); measurePlate(); });
+try{ new IntersectionObserver(function(e){ heroOn=e[0].isIntersecting; },{threshold:0}).observe(document.getElementById("hero")); }catch(e){}
+try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(hresize); }catch(e){}
+try{ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors); }catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+var deepAct=ST.act, took=false, jumps=0;
+function mine(){ took=true; }
+window.addEventListener("wheel",mine,{passive:true});
+window.addEventListener("touchstart",mine,{passive:true});
+window.addEventListener("keydown",mine);
+function jump(){
+  if(took||jumps>3) return; jumps++;
+  var el=acts[deepAct];
+  if(el) window.scrollTo(0,window.pageYOffset+el.getBoundingClientRect().top+4);
+  measurePlate();
+}
+if(deepAct>0){
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(jump,60); });
+  setTimeout(jump,420); setTimeout(jump,1000); setTimeout(jump,1800);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
