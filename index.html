@@ -1210,9 +1210,9 @@ document.getElementById("marks").onclick=function(){
   this.setAttribute("aria-pressed",on?"false":"true");
 };
 var unlocked=false, armed=false, chipEl=document.getElementById("chip");
-function syncAudio(){ audioOn(armed&&ST.sound&&stageOn); }
+function syncAudio(){ audioOn(armed&&ST.sound); }
 function audioLive(){ try{ return !!(AC&&AC.state==="running"); }catch(e){ return false; } }
-function updateChip(){ if(chipEl) chipEl.hidden = armed || !stageOn || (!ST.sound&&!ST.voice); }
+function updateChip(){ if(chipEl) chipEl.hidden = armed || (!ST.sound&&!ST.voice); }
 var ARMEV=["pointerdown","touchend","keydown","click"];
 function detachArm(){ for(var q=0;q<ARMEV.length;q++) window.removeEventListener(ARMEV[q],arm,true); }
 /* A scroll is not a user activation, so browsers will not start audio from one.
@@ -1224,6 +1224,7 @@ function arm(){
   try{ if(AC&&AC.state!=="running") AC.resume(); }catch(e){}
   if(first){
     hideGate();
+    audioInit();
     if(ST.voice&&"speechSynthesis" in window){
       try{ var w=new SpeechSynthesisUtterance(" "); w.volume=0; speechSynthesis.speak(w); }catch(e){}
     }
@@ -1239,7 +1240,15 @@ function softUnlock(){ unlocked=true; updateChip(); }
 window.addEventListener("wheel",softUnlock,{passive:true});
 window.addEventListener("touchmove",softUnlock,{passive:true});
 if(chipEl) chipEl.onclick=function(){ arm(); };
-window.ACID={ audio:function(){ return AC?AC.state:"no-context"; }, armed:function(){ return armed; } };
+window.ACID={
+  audio:function(){ return AC?AC.state:"no-context"; },
+  armed:function(){ return armed; },
+  why:function(){
+    return { armed:armed, unlocked:unlocked, sound:ST.sound, voice:ST.voice, stageOn:stageOn,
+             visible:visible, state:AC?AC.state:"no-context", gain:(AC&&mas)?mas.gain.value:null,
+             act:ST.act, speaking:(function(){ try{ return speechSynthesis.speaking||speechSynthesis.pending; }catch(e){ return "n/a"; } })() };
+  }
+};
 
 var gate=document.getElementById("gate"), gateBtn=document.getElementById("gateBtn"), gateQuiet=document.getElementById("gateQuiet");
 function hideGate(){
